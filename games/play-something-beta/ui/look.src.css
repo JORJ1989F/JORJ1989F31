@@ -387,7 +387,6 @@
 @G #hud .cell b{transform:none;scale:none;animation:none}
 @G #boardbar{background:var(--well);margin:0;padding:0 10px 8px}
 @G #menu .acc.open .acc-h,@G #menu .acc-h{background:none}
-@G #ctl{padding-bottom:max(26px,env(safe-area-inset-bottom))}
 @G #menu .lvg{counter-reset:lv}
 @G #menu .lvg .lv{counter-increment:lv}
 @G #menu .lvg .lv.lock{font-size:0}
@@ -405,13 +404,13 @@
 @H #hubbar,@G #homebar{background:linear-gradient(rgba(28,14,8,.10),rgba(28,14,8,.34)),url(../real/u-hide.webp) 0 0/620px;border-bottom:3px solid #1d100a}
 @H #hubbar #toolsb:hover,@G #homebar .nav>:is(a.hm,button):hover{background:rgba(243,239,228,.16)}
 @G #homebar .nav>button.on{background:var(--paper)}
-@G :is(#hud,#boardbar,#pickbar,#ctl,#bar){background:linear-gradient(rgba(20,10,5,.12),rgba(20,10,5,.12)),url(../real/u-wall.webp) 50% 0/900px}
-@G :is(#ctl,#bar){box-shadow:inset 0 2px 0 rgba(255,214,160,.16),0 -2px 0 rgba(0,0,0,.35)}
-@G #ctl{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:8px max(8px,calc(50% - 430px)) max(28px,env(safe-area-inset-bottom))}
-@G :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled),@G :is(#boardbar,#pickbar) button{background:linear-gradient(rgba(255,205,150,.13),rgba(255,205,150,.05)),url(../real/u-hide.webp) 40% 30%/480px;color:var(--paper);border:0;border-image:none;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)}
-@G :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled):hover,@G :is(#boardbar,#pickbar) button:hover{background:linear-gradient(rgba(255,205,150,.3),rgba(255,205,150,.2)),url(../real/u-hide.webp) 40% 30%/480px}
+@G :is(#hud,#boardbar,#pickbar,#wsbar,body>#ctl,#bar){background:linear-gradient(rgba(20,10,5,.12),rgba(20,10,5,.12)),url(../real/u-wall.webp) 50% 0/900px}
+@G :is(body>#ctl,#bar){box-shadow:inset 0 2px 0 rgba(255,214,160,.16),0 -2px 0 rgba(0,0,0,.35)}
+@G body>#ctl{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:8px max(8px,calc(50% - 430px)) max(28px,env(safe-area-inset-bottom))}
+@G :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled),@G :is(#boardbar,#pickbar,#wsbar) :is(button,select){background:linear-gradient(rgba(255,205,150,.13),rgba(255,205,150,.05)),url(../real/u-hide.webp) 40% 30%/480px;color:var(--paper);border:0;border-image:none;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)}
+@G :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled):hover,@G :is(#boardbar,#pickbar,#wsbar) button:hover{background:linear-gradient(rgba(255,205,150,.3),rgba(255,205,150,.2)),url(../real/u-hide.webp) 40% 30%/480px}
 @G :is(#ctl,#bar) :is(button,button.pri,button.go,button[class]):not(.ch):disabled{background:rgba(0,0,0,.2);color:#cdbfae;opacity:.75;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)}
-@G :is(#ctl,#bar) button>span:not(.psi){font-family:var(--body);filter:grayscale(1) brightness(1.7)}
+@G :is(#ctl,#bar) button>span:not(.psi){font-family:var(--body);filter:grayscale(1) brightness(1.15)}
 @G #hud .cell small{color:#d9cbb9}
 @G #pickbar{display:flex;gap:6px;margin:0;padding:0 8px 8px}
 @G #pickbar button{font:600 var(--t1)/1.1 var(--body);min-height:44px;padding:0 12px}
@@ -428,7 +427,7 @@
 @G #homebar .nav>#pzb i{display:block;width:5px;height:16px;background:currentColor}
 @G #homebar .nav>#pzb{display:flex;align-items:center;justify-content:center;gap:5px}
 /* the credit and the time stamp take two lines on a phone: the docks leave them room */
-@media(max-width:640px){@G :is(#ctl,#bar){padding-bottom:36px}@G :is(#menu,#picker) .startbar{padding-bottom:38px}}
+@media(max-width:640px){@G :is(body>#ctl,#bar){padding-bottom:36px}@G :is(#menu,#picker) .startbar{padding-bottom:38px}}
 @G :is(#pickbar,#boardbar) button,@G :is(#msgs,.pills,#pills,#uinfo) span{border-radius:0}
 @G #homebar .nav>#pzb{order:9}
 @G #bxs span{border-radius:0}
@@ -486,3 +485,15 @@
 @G .seg:has([data-v=ebony])>[data-v=ebony]{--sw:linear-gradient(90deg,#d9a951 50%,#241a16 50%);--ss:26px}
 @G .seg:has([data-v=ebony])>[data-v=rose],@G .seg:has([data-v=ebony])>[data-v=rosewood]{--sw:linear-gradient(90deg,#d9a951 50%,#6d2a22 50%);--ss:26px}
 @G .seg:has([data-v=ebony])>[data-v=stone]{--sw:linear-gradient(90deg,#eeeae2 50%,#4a4e55 50%);--ss:26px}
+@G #wsbar{margin:0;padding:0 8px 8px}
+@G #wsbar :is(button,select){font:600 var(--t1)/1.1 var(--body);min-height:44px;min-width:44px;border-radius:0}
+@G #table>#ctl button:not(.ch){min-width:0;font-size:var(--t0)}
+@B :is(#imptoast,#toast,#lcht){background:var(--paper);background-image:none;color:var(--print);border:0;border-image:none;border-radius:0;font:600 var(--t1)/1.3 var(--body);text-shadow:none}
+@B #lcht{border-radius:0}
+@media(max-width:640px){
+ @G #hud:has(.cell:nth-child(5)){gap:0 10px}
+ @G #hud:has(.cell:nth-child(5)) .cell{flex-direction:column;align-items:center;gap:0;flex:0 1 auto;min-width:0}
+ @G #hud:has(.cell:nth-child(5)) .cell :is(small,b){overflow:visible;max-width:none;text-overflow:clip;white-space:nowrap}
+ @G #hud:has(.cell:nth-child(5)) .cell b{font-size:16px}
+ html.gxm.ps-g-golf:not(#_):not(#_):not(#_) #game{padding-bottom:30px;box-sizing:border-box}
+}

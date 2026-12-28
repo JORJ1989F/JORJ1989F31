@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var D = document, H = D.documentElement, W = window, PIC = /^[\s\u2190-\u21ff\u2300-\u27bf\u2b00-\u2bff\u{1f000}-\u{1faff}\u{e0020}-\u{e007f}\ufe0f\u200d\u20e3]+|[\s\u2300-\u27bf\u2b00-\u2bff\u{1f000}-\u{1faff}\ufe0f\u200d]+$/gu;
-  var AT = '#homebar .ttl,#menu .links a,#menu .xlink,#menu .howbtn,#menu h1,#picker h1,#menu .prompt,#menu h2,#menu .codebox b,#menu .unl,#menu .ach,#menu #jxe,#menu b,#menu p,#hud b,#boardbar span,#menu .acc-h span,#menu .seg>button,#mStart,#mResume,#bbRand,#bbBoard,#boardbar button,#pickbar button,#peekbar button,#peekbar span,#hmdd .ct,#hmdd a,#svpop .svh,#modal .mb h2,#modal .mb button,.startbar button,#hubbar .ttl,#advov h1,#advov .stk button,#tourov h1,#tourov .stk button,#imppn b,#imppn .kv span,#impvp .vh b';
+  var AT = '#homebar .ttl,#menu .links a,#menu .xlink,#menu .howbtn,#menu h1,#picker h1,#menu .prompt,#menu h2,#menu .codebox b,#menu .unl,#menu .ach,#menu #jxe,#menu b,#menu p,#hud b,#boardbar span,#menu .acc-h span,#menu .seg>button,#mStart,#mResume,#bbRand,#bbBoard,#boardbar button,#pickbar button,#imptoast,#lcht,#peekbar button,#peekbar span,#hmdd .ct,#hmdd a,#svpop .svh,#modal .mb h2,#modal .mb button,.startbar button,#hubbar .ttl,#advov h1,#advov .stk button,#tourov h1,#tourov .stk button,#imppn b,#imppn .kv span,#impvp .vh b';
   function clean(e) {
     for (var n = e.firstChild; n; n = n.nextSibling) {
       if (n.nodeType !== 3 || !/[^\s\w]|level\d/i.test(n.data)) continue;
@@ -26,7 +26,7 @@
     var b = D.createElement('button'); b.type = 'button'; b.id = 'pzb'; b.title = 'Pause, sound and controls'; b.setAttribute('aria-label', 'Pause, sound and controls'); b.innerHTML = '<i></i><i></i>';
     b.addEventListener('click', function () { K.show(); }); nav.insertBefore(b, D.getElementById('msv'));
   }
-  var SAME = { '\u21a9': '\u21b6', '\u21aa': '\u21b7' };
+  var SAME = { '\u21a9': '\u21b6', '\u21aa': '\u21b7', '\ud83d\udd00': '\u21c4', '\ud83d\udd04': '\u21bb' };
   function docks() { D.querySelectorAll('#ctl button>span,#bar button>span').forEach(function (e) { var t = SAME[e.textContent.replace(/\ufe0f/g, '').trim()]; if (t) e.textContent = t; }); }
   /* Adventure and Board tour: each game shows its own box picture */
   function pics() { D.querySelectorAll('#tourov .cd[data-g],#advov .gr').forEach(function (e) { var b = e.querySelector('[data-adv]'), g = e.dataset.g || (b && b.dataset.adv.replace(/_\d+$/, '')); if (g && /^[a-z0-9]+$/.test(g) && !e.style.getPropertyValue('--pic')) e.style.setProperty('--pic', 'url("' + new URL('real/c/' + g + '.webp', D.baseURI).href + '")'); }); }

@@ -321,7 +321,6 @@ html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud{width:100%!important;max-w
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud .cell b{transform:none!important;scale:none!important;animation:none!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #boardbar{background:var(--well)!important;margin:0!important;padding:0 10px 8px!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #menu .acc.open .acc-h,html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #menu .acc-h{background:none!important}
-html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #ctl{padding-bottom:max(26px,env(safe-area-inset-bottom))!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #menu .lvg{counter-reset:lv!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #menu .lvg .lv{counter-increment:lv!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #menu .lvg .lv.lock{font-size:0!important}
@@ -337,13 +336,13 @@ html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ctl,#bar,#betbar,#game) bu
 html.ps2:not(#_):not(#_):not(#_):not(#_):not(#_) #hubbar,html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #homebar{background:linear-gradient(rgba(28,14,8,.10),rgba(28,14,8,.34)),url(../real/u-hide.webp) 0 0/620px!important;border-bottom:3px solid #1d100a!important}
 html.ps2:not(#_):not(#_):not(#_):not(#_):not(#_) #hubbar #toolsb:hover,html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #homebar .nav>:is(a.hm,button):hover{background:rgba(243,239,228,.16)!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #homebar .nav>button.on{background:var(--paper)!important}
-html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#hud,#boardbar,#pickbar,#ctl,#bar){background:linear-gradient(rgba(20,10,5,.12),rgba(20,10,5,.12)),url(../real/u-wall.webp) 50% 0/900px!important}
-html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ctl,#bar){box-shadow:inset 0 2px 0 rgba(255,214,160,.16),0 -2px 0 rgba(0,0,0,.35)!important}
-html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #ctl{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:8px max(8px,calc(50% - 430px)) max(28px,env(safe-area-inset-bottom))!important}
-html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled),html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#boardbar,#pickbar) button{background:linear-gradient(rgba(255,205,150,.13),rgba(255,205,150,.05)),url(../real/u-hide.webp) 40% 30%/480px!important;color:var(--paper)!important;border:0!important;border-image:none!important;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)!important}
-html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled):hover,html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#boardbar,#pickbar) button:hover{background:linear-gradient(rgba(255,205,150,.3),rgba(255,205,150,.2)),url(../real/u-hide.webp) 40% 30%/480px!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#hud,#boardbar,#pickbar,#wsbar,body>#ctl,#bar){background:linear-gradient(rgba(20,10,5,.12),rgba(20,10,5,.12)),url(../real/u-wall.webp) 50% 0/900px!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(body>#ctl,#bar){box-shadow:inset 0 2px 0 rgba(255,214,160,.16),0 -2px 0 rgba(0,0,0,.35)!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) body>#ctl{width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0!important;padding:8px max(8px,calc(50% - 430px)) max(28px,env(safe-area-inset-bottom))!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled),html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#boardbar,#pickbar,#wsbar) :is(button,select){background:linear-gradient(rgba(255,205,150,.13),rgba(255,205,150,.05)),url(../real/u-hide.webp) 40% 30%/480px!important;color:var(--paper)!important;border:0!important;border-image:none!important;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled):hover,html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#boardbar,#pickbar,#wsbar) button:hover{background:linear-gradient(rgba(255,205,150,.3),rgba(255,205,150,.2)),url(../real/u-hide.webp) 40% 30%/480px!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ctl,#bar) :is(button,button.pri,button.go,button[class]):not(.ch):disabled{background:rgba(0,0,0,.2)!important;color:#cdbfae!important;opacity:.75!important;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)!important}
-html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ctl,#bar) button>span:not(.psi){font-family:var(--body)!important;filter:grayscale(1) brightness(1.7)!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ctl,#bar) button>span:not(.psi){font-family:var(--body)!important;filter:grayscale(1) brightness(1.15)!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud .cell small{color:#d9cbb9!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #pickbar{display:flex!important;gap:6px!important;margin:0!important;padding:0 8px 8px!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #pickbar button{font:600 var(--t1)/1.1 var(--body)!important;min-height:44px!important;padding:0 12px!important}
@@ -357,7 +356,7 @@ html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #menu :is(h2,.gh,.sect,.lab){co
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud .cell b::first-letter{text-transform:uppercase!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #homebar .nav>#pzb i{display:block!important;width:5px!important;height:16px!important;background:currentColor!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #homebar .nav>#pzb{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important}
-@media(max-width:640px){html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#ctl,#bar){padding-bottom:36px!important}html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#menu,#picker) .startbar{padding-bottom:38px!important}}
+@media(max-width:640px){html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(body>#ctl,#bar){padding-bottom:36px!important}html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#menu,#picker) .startbar{padding-bottom:38px!important}}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#pickbar,#boardbar) button,html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) :is(#msgs,.pills,#pills,#uinfo) span{border-radius:0!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #homebar .nav>#pzb{order:9!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #bxs span{border-radius:0!important}
@@ -412,3 +411,15 @@ html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) .seg:has([data-v=green]):has([d
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) .seg:has([data-v=ebony])>[data-v=ebony]{--sw:linear-gradient(90deg,#d9a951 50%,#241a16 50%)!important;--ss:26px!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) .seg:has([data-v=ebony])>[data-v=rose],html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) .seg:has([data-v=ebony])>[data-v=rosewood]{--sw:linear-gradient(90deg,#d9a951 50%,#6d2a22 50%)!important;--ss:26px!important}
 html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) .seg:has([data-v=ebony])>[data-v=stone]{--sw:linear-gradient(90deg,#eeeae2 50%,#4a4e55 50%)!important;--ss:26px!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #wsbar{margin:0!important;padding:0 8px 8px!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #wsbar :is(button,select){font:600 var(--t1)/1.1 var(--body)!important;min-height:44px!important;min-width:44px!important;border-radius:0!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #table>#ctl button:not(.ch){min-width:0!important;font-size:var(--t0)!important}
+:is(html.ps2,html.gxm):not(#_):not(#_):not(#_):not(#_):not(#_) :is(#imptoast,#toast,#lcht){background:var(--paper)!important;background-image:none!important;color:var(--print)!important;border:0!important;border-image:none!important;border-radius:0!important;font:600 var(--t1)/1.3 var(--body)!important;text-shadow:none!important}
+:is(html.ps2,html.gxm):not(#_):not(#_):not(#_):not(#_):not(#_) #lcht{border-radius:0!important}
+@media(max-width:640px){
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud:has(.cell:nth-child(5)){gap:0 10px!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud:has(.cell:nth-child(5)) .cell{flex-direction:column!important;align-items:center!important;gap:0!important;flex:0 1 auto!important;min-width:0!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud:has(.cell:nth-child(5)) .cell :is(small,b){overflow:visible!important;max-width:none!important;text-overflow:clip!important;white-space:nowrap!important}
+html.gxm:not(#_):not(#_):not(#_):not(#_):not(#_) #hud:has(.cell:nth-child(5)) .cell b{font-size:16px!important}
+html.gxm.ps-g-golf:not(#_):not(#_):not(#_) #game{padding-bottom:30px!important;box-sizing:border-box!important}
+}
