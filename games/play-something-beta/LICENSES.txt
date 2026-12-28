@@ -1,0 +1,2 @@
+PlaySomething! Beta 0.9. Produced by Jack Orville Rose Jr.
+three.js (MIT): see LICENSE-three.txt. Other credits: see CREDITS.md. 3D arcade art is made in code.
