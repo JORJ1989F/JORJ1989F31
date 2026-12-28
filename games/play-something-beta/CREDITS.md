@@ -29,3 +29,5 @@ Jewels Game: the gems are cut and lit in the browser by the game's own code; the
 The Memory Lab, the Quiz Arcade and the Math Gym: the tiles, clocks, scales, gears, globe and all other objects are made in the browser by the game's own code (src/blocks3d/mind.js, quiz.js and maths.js). The flags are from flag-icons, copyright 2013 Panayiotis Lipiridis, under the MIT licence. The outlines of the continents and the US states come from world-atlas and us-atlas, copyright Michael Bostock, under the ISC licence; their data is Natural Earth and the US Census Bureau, both public domain. The treble and bass clefs follow the outlines of Bravura, copyright Steinberg Media Technologies GmbH, under the SIL Open Font License 1.1. The animal and object pictures are the emoji of your own device.
 
 Menus: the walnut, mahogany, leather, baize, paper and brass were made for this game by src/menus/materials.py, and the frame, buttons, plates and shelf were modelled and rendered for it in Blender by src/menus/parts.py.
+
+Lettering of the menus: Barlow and Barlow Condensed, copyright 2017 The Barlow Project Authors, under the SIL Open Font License 1.1 (ui/LICENSE-barlow.txt).

@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="en" class="ps2">
-<head><script src="shared/gamekit.js" data-game="play-something-beta" data-kind="app"></script>
-<script src="shared/pop.js"></script><script src="shared/stamp.js" data-updated="2026-12-28 10:34 ET"></script>
+<head><meta charset="utf-8"><script src="shared/gamekit.js" data-game="play-something-beta" data-kind="app" data-look="tab:hide"></script>
+<script src="shared/pop.js"></script><script src="shared/stamp.js" data-updated="2026-12-28 12:05 ET"></script>
 <script>/* PlaySomething! Beta. Produced by Jack Orville Rose Jr */
 (function(){var ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
 var L=['hop','invade','blocks','chomp','pong','capsule','hopper','hopper2','hopper3','brick','rocks','snake','guard','bubble','duck'];
 function get(){try{return localStorage.getItem('playbeta.gfx')}catch(e){return null}}
 window.PSB={has3d:function(k){return ok&&L.indexOf(k)>=0&&!!get()&&get()!=='classic'},level:function(){var v=get();return /^(quick|medium|high|ultra)$/.test(v)?v:(matchMedia('(pointer:coarse)').matches?'quick':'medium')},
 set:function(v){try{localStorage.setItem('playbeta.gfx',v)}catch(e){}}};
-addEventListener('DOMContentLoaded',function(){var C=[['quick','Quick','3D test. Fastest'],['medium','Medium','Most laptops'],['high','High','Good graphics card'],['ultra','4K Ultra','Strong computer, 4K screen'],['classic','Classic','Original art. Recommended for now']];
-var cur=get()||'classic',d=document.createElement('div');d.id='psbc';d.setAttribute('data-pc','');
-d.style.cssText='position:fixed;inset:0;z-index:2147483646;background:#1a110c;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:8px;padding:16px;overflow:auto;font-family:Georgia,serif;color:#fff3da;text-align:center';
-d.innerHTML='<div style="font-size:30px;font-weight:700">PlaySomething! <span style="color:#ffc83a">BETA</span></div><div style="font-size:14px;margin-bottom:6px">Choose the graphics for the 3D arcade games</div>';
-C.forEach(function(c){var b=document.createElement('button');b.style.cssText='width:min(340px,100%);min-height:52px;border:2px solid #c8943a;border-radius:0;background:'+(c[0]===cur?'#c8943a':'#2c1d12')+';color:'+(c[0]===cur?'#1a110c':'#fff3da')+';font:700 17px Georgia,serif;cursor:pointer;padding:6px';b.innerHTML=c[1]+'<br><span style="font:400 12px Georgia,serif">'+c[2]+'</span>';b.onclick=function(){window.PSB.set(c[0]);d.remove()};d.appendChild(b);if(c[0]===cur)setTimeout(function(){b.focus()},60)});
-if(!window.__AUTOPLAY&&location.hash.length<2)document.body.appendChild(d)})})();</script>
-<!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
+var C=[['classic','Flat','The original drawings. Runs on anything.'],['quick','3D, light','Older laptops and phones'],['medium','3D','Most computers'],['high','3D, sharp','A good graphics card'],['ultra','3D, 4K','A strong card and a 4K screen']];
+window.PSB.label=function(){var v=get();return (C.filter(function(c){return c[0]===v})[0]||C[2])[1]};
+window.PSB.ask=function(){if(document.getElementById('psbc'))return;var cur=get()||(ok?window.PSB.level():'classic'),back=document.activeElement,d=document.createElement('div');d.id='psbc';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','psbh');
+d.innerHTML='<div><h2 id="psbh">How should the arcade games look?</h2><p>This is for the 15 arcade games. Everything else looks the same either way.</p><div class="g">'+C.map(function(c){return '<button type="button" data-v="'+c[0]+'"'+(c[0]===cur?' class="on"':'')+(!ok&&c[0]!=='classic'?' disabled':'')+'><img src="ui/look-'+c[0]+'.webp" alt="" width="320" height="200"><b>'+c[1]+'</b><span>'+c[2]+'</span></button>'}).join('')+'</div>'+(ok?'':'<p>This browser cannot draw in 3D, so only Flat is available.</p>')+'</div>';
+var shut=function(){removeEventListener('keydown',key,true);d.remove();try{back&&back.focus&&back.focus({preventScroll:true})}catch(e){}var l=document.getElementById('pslk');if(l)l.textContent='Arcade look: '+window.PSB.label()},
+key=function(e){if(e.key==='Escape'){e.stopPropagation();if(!get())window.PSB.set(cur);shut()}else if(e.key==='Tab'){var f=[].slice.call(d.querySelectorAll('button:not(:disabled)')),n=f.indexOf(document.activeElement);e.preventDefault();f[(n+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
+d.onclick=function(e){var b=e.target.closest('button');if(b){window.PSB.set(b.dataset.v);shut()}};addEventListener('keydown',key,true);document.body.appendChild(d);var o=d.querySelector('.on');o&&o.focus()};
+addEventListener('DOMContentLoaded',function(){if(!get()&&!window.__AUTOPLAY&&location.hash.length<2)window.PSB.ask()})})();</script>
+<link rel="stylesheet" href="ui/look.css"><script src="ui/words.js"></script><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <script src="dos.js"></script><script src="pad.js"></script><script>/* Jack's Projects: this app and its games keep their saved data under "play:", so "erase all" can't touch the other apps */
 window.__ns=function(w){try{var real=w.localStorage,P='playbeta:',own=Object.prototype.hasOwnProperty,keys=function(){var r=[];for(var i=0;i<real.length;i++){var k=real.key(i);if(k&&k.indexOf(P)===0)r.push(k.slice(P.length))}return r},
 api={getItem:function(k){return real.getItem(P+k)},setItem:function(k,v){real.setItem(P+k,String(v))},removeItem:function(k){real.removeItem(P+k)},clear:function(){keys().forEach(function(k){real.removeItem(P+k)})},key:function(i){var a=keys();return i<a.length?a[i]:null}},
@@ -34,7 +36,7 @@ w.cancelAnimationFrame=function(i){for(var k=0;k<R.length;k++)if(R[k].i===i){R.s
 w.__rest=function(on){on=!!on;if(on===z)return;z=on;
  if(on){M.forEach(function(j){if(j.r)ci(j.h);else{ct(j.h);j.left=Math.max(0,j.due-T())}});AU=(w.__qaAudio||[]).filter(function(c){return c.state==='running'});AU.forEach(function(c){try{c.suspend()}catch(e){}})}
  else{M.forEach(function(j,id){arm(id,j)});R.splice(0).forEach(function(q){rf(q.f)});AU.splice(0).forEach(function(c){try{c.resume()}catch(e){}})}}};
-window.__nsHtml=function(h){var t='<script>try{parent.__ns&&parent.__ns(window);parent.__zzz&&parent.__zzz(window)}catch(e){}<\/script>';return /<head(\s[^>]*)?>/i.test(h)?h.replace(/<head(\s[^>]*)?>/i,function(m){return m+t}):t+h};</script>
+window.__nsHtml=function(h){var t='<script>try{parent.__ns&&parent.__ns(window);parent.__zzz&&parent.__zzz(window)}catch(e){}<\/script><link rel="stylesheet" href="ui/look.css"><script src="ui/words.js"><\/script>';return /<head(\s[^>]*)?>/i.test(h)?h.replace(/<head(\s[^>]*)?>/i,function(m){return m+t}):t+h};</script>
 <!-- Produced by Jack Orville Rose Jr -->
 <meta name="author" content="Jack Orville Rose Jr">
 <meta name="producer" content="Produced by Jack Orville Rose Jr">
@@ -567,7 +569,7 @@ window.__setMute=function(m){
 };
 })();
 </script><script>window.__implt0=Date.now();(function f(n){setTimeout(function(){if(window.__ps2||n>240&&document.readyState==="complete")document.documentElement.classList.add("implr");else f(n+1)},n?250:7000)})(0)</script>
-<meta charset="utf-8">
+
 <!-- speed: made by speed/tune.mjs, do not edit by hand -->
 <link rel="preload" as="script" href="./dos.js">
 <link rel="preload" as="script" href="./pad.js">
@@ -942,8 +944,8 @@ html.gxm #menu em.new{display:none!important}html.gxm #menu [class*=mode] button
 <g class="spl-spade"><path transform="translate(20 18) scale(.8)" d="M50 14C62 30 84 44 84 60C84 72 74 79 64 79C58 79 54 76 52 73C53 80 56 86 60 89L40 89C44 86 47 80 48 73C46 76 42 79 36 79C26 79 16 72 16 60C16 44 38 30 50 14Z"/><g clip-path="url(#splclip)"><rect class="spl-shine" x="20" y="20" width="40" height="80"/></g></g>
 </svg>
 </div>
-<div class="spl-t" aria-label="PlaySomething!"><span style="animation-delay:0.80s">P</span><span style="animation-delay:0.84s">L</span><span style="animation-delay:0.88s">A</span><span style="animation-delay:0.92s">Y</span><span class="spl-gold" style="animation-delay:1.00s">S</span><span class="spl-gold" style="animation-delay:1.04s">O</span><span class="spl-gold" style="animation-delay:1.08s">M</span><span class="spl-gold" style="animation-delay:1.12s">E</span><span class="spl-gold" style="animation-delay:1.16s">T</span><span class="spl-gold" style="animation-delay:1.20s">H</span><span class="spl-gold" style="animation-delay:1.24s">I</span><span class="spl-gold" style="animation-delay:1.28s">N</span><span class="spl-gold" style="animation-delay:1.32s">G</span><span class="spl-gold" style="animation-delay:1.36s">!</span></div>
-<p class="spl-s"><em>260+</em> card, casino, puzzle &amp; arcade games</p>
+<div class="spl-t" aria-label="PlaySomething!"><span style="animation-delay:0.80s">P</span><span style="animation-delay:0.84s">l</span><span style="animation-delay:0.88s">a</span><span style="animation-delay:0.92s">y</span><span class="spl-gold" style="animation-delay:1.00s">S</span><span class="spl-gold" style="animation-delay:1.04s">o</span><span class="spl-gold" style="animation-delay:1.08s">m</span><span class="spl-gold" style="animation-delay:1.12s">e</span><span class="spl-gold" style="animation-delay:1.16s">t</span><span class="spl-gold" style="animation-delay:1.20s">h</span><span class="spl-gold" style="animation-delay:1.24s">i</span><span class="spl-gold" style="animation-delay:1.28s">n</span><span class="spl-gold" style="animation-delay:1.32s">g</span><span class="spl-gold" style="animation-delay:1.36s">!</span></div>
+<p class="spl-s"><em>263</em> card, casino, puzzle &amp; arcade games</p>
 <div class="spl-bar"><span></span></div>
 <div class="spl-m" id="splmsg">Shuffling the deck…</div>
 </div>
@@ -8650,9 +8652,10 @@ function wins(r,T){return r.g.reduce(function(a,g){return a+T.by[g.id].wins},0)}
 var nt=0;function note(b,t,s){var e=D.getElementById('pstoast');if(!e){e=D.createElement('div');e.id='pstoast';e.setAttribute('role','status');D.body.appendChild(e)}e.innerHTML='<i>'+esc(b)+'</i><span>'+esc(t)+'<small>'+esc(s)+'</small></span>';void e.offsetWidth;e.classList.add('on');clearTimeout(nt);nt=setTimeout(function(){e.classList.remove('on')},3000)}
 
 /* ---- pieces ---- */
-function tile(g,badge){var k=window.__coverInk(g.slug);return '<button type="button" class="psg" data-id="'+g.id+'" style="--rc:'+k[0]+'"><span class="lb" data-cv="'+g.slug+'"></span><span class="nm">'+esc(g.name)+'</span>'+(badge?'<span class="st">'+badge+'</span>':'')+'</button>'}
+function lum(h){var n=parseInt(h.slice(1),16),f=function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)}
+function tile(g,badge){var c=window.__coverInk(g.slug)[0];return '<button type="button" class="psg" data-id="'+g.id+'" style="--rc:'+c+';--ri:'+(lum(c)>.2?'#15222d':'#fff')+'"><span class="lb" data-cv="'+g.slug+'"></span><span class="nm">'+esc(g.name)+'</span>'+(badge?'<span class="st">'+badge+'</span>':'')+'</button>'}
 var io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){paint(e.target);io.unobserve(e.target)}})},{rootMargin:'500px'}):null;
-function paint(e){e.innerHTML=window.__cover(e.dataset.cv);e.removeAttribute('data-cv')}
+function paint(e){e.innerHTML=window.__cover(e.dataset.cv).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');e.removeAttribute('data-cv')}
 function watch(r){r.querySelectorAll('[data-cv]').forEach(function(e){io?io.observe(e):paint(e)})}
 var MOOD=[['any','Anything',null],['quick','Quick',['Reflex & Focus','Math Gym','Quiz Arcade','Memory Lab','Dice & Luck']],['think','Thinky',['Brain Teasers','Sudoku','Board Games','Word Games']],['luck','Lucky',['Poker & Casino','Dice & Luck','Card Games']],['calm','Relaxing',['Solitaire','Mahjong','Jewels','Word Search']],['act','Action',['Arcade','Reflex & Focus']],['two','Two players','2']];
 var mood=LS('ps.mood','any'),hand=[],busy=0;
@@ -8660,16 +8663,17 @@ if(!MOOD.some(function(m){return m[0]===mood}))mood='any';
 var BACK='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="#a32520" stroke="#ffde96" stroke-width="3"/><path transform="translate(50 50) scale(6)" d="M0-5.5C5.2-1 5.6 2.8 2.8 2.8 1.5 2.8.7 2.2.5 1.5L1.7 5.3H-1.7L-.5 1.5C-.7 2.2-1.5 2.8-2.8 2.8-5.6 2.8-5.2-1 0-5.5Z" fill="#ffde96"/></svg>';
 
 var root=D.createElement('main');root.id='ps2';
-root.innerHTML='<section class="psmat" aria-labelledby="psh"><div><h1 id="psh">What shall we play?</h1><p>Pick a mood and I’ll deal you three games from the cupboard.</p><div style="margin:0 0 14px;font:500 13.5px/1.3 var(--sans);color:#d5e6d6">Produced by Jack Orville Rose Jr</div><div class="psmood" role="group" aria-label="Mood"></div><button type="button" class="psgo">Deal me three</button></div><div class="pshand" aria-live="polite"></div></section>'+
+root.innerHTML='<section class="psnow" aria-label="Pick up where you were"></section>'+
+ '<section class="psmat" aria-labelledby="psh"><div><h1 id="psh">What shall we play?</h1><p>Pick a mood. The cupboard has 263 games and deals you three.</p><div class="psmood" role="group" aria-label="Mood"></div><button type="button" class="psgo">Deal me three</button></div><div class="pshand" aria-live="polite"></div></section>'+
  '<section class="psday" aria-label="Today"></section>'+
  '<div class="psfind"><div class="pssr"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><input type="search" id="pss" placeholder="Search 263 games" aria-label="Search all games" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="button" aria-label="Clear search">✕</button></div><nav class="psrooms" aria-label="Rooms"></nav></div>'+
  '<div class="pslist"></div>'+
- '<div class="psextra"><button type="button" class="ad"><b>Adventure mode</b><span>46 adventures with 500 levels each, plus save codes</span></button><button type="button" class="bt"><b>Board tour</b><span>432 boards of Klondike, FreeCell, Golf, Jewels and Word Search, all unlocked</span></button></div>'+
- '<div class="psfoot"><button type="button" data-f="stats">Stats and backup</button><button type="button" data-f="edit">Edit my shelf</button><div class="pscr"></div></div>';
+ '<div class="psextra"><button type="button" class="ad"><b>Adventure mode</b><span>46 adventures, 500 levels each. Save codes included.</span></button><button type="button" class="bt"><b>Board tour</b><span>432 boards of Klondike, FreeCell, Golf, Jewels and Word Search. All unlocked.</span></button></div>'+
+ '<div class="psfoot"><button type="button" data-f="stats">Stats and backup</button><button type="button" data-f="look" id="pslk">Arcade look</button><button type="button" id="pssn" onclick="window.GameKit&&GameKit.show()">Sound and controls</button><button type="button" data-f="edit">Edit my shelf</button><div class="pscr"></div></div>';
 var wrap=D.querySelector('.wrap');wrap.insertBefore(root,wrap.firstChild);H.classList.add('ps2');
 wrap.removeAttribute('role');
 var $=function(s){return root.querySelector(s)};
-$('#pss').placeholder='Search '+GA.length+' games';
+$('#pss').placeholder='Find a game';
 /* the older "everything has square corners" rule is retired on the home screen too */
 [].forEach.call(D.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.selectorText&&/^html \*|^#tdd \*/.test(r.selectorText)&&/border-radius/.test(r.cssText)&&r.style.length<9)s.deleteRule(i)}}catch(e){}});
 var cr=D.getElementById('jorj-credit'),up=D.getElementById('lastUpdateStamp');
@@ -8697,29 +8701,31 @@ $('.pshand').onclick=function(e){var b=e.target.closest('.psdc');if(!b||busy)ret
 
 /* ---- shelves ---- */
 var open={},q='';
-function cols(){var w=$('.pslist').clientWidth||1200;return innerWidth<=640?3:Math.max(3,Math.floor((w+13)/149))}
-function shelf(id,title,list,o){o=o||{};var c=cols(),max=o.all||open[id]?list.length:c*(innerWidth<=640?3:2),T=o.T,h='<section class="pssec" id="r-'+id+'"><header><h2>'+esc(title)+'</h2>'+(o.sub?'<span>'+o.sub+'</span>':'');
- if(o.btn)h+='<button type="button" data-f="'+o.btn[0]+'">'+o.btn[1]+'</button>';else if(list.length>max||open[id])h+='<button type="button" data-more="'+id+'">'+(open[id]?'Show fewer':'Show all '+list.length)+'</button>';
- return h+'</header><div class="psgr">'+list.slice(0,max).map(function(g){var s=T&&T.by[g.id];return tile(g,s&&s.wins?s.wins+(s.wins>1?' wins':' win'):'')}).join('')+'</div></section>'}
+function cols(){var w=$('.pslist').clientWidth||1000;return innerWidth<=640?(innerWidth<330?1:2):Math.max(2,Math.floor((w+14)/244))}
+function shelf(id,title,list,o){o=o||{};var c=Math.max(1,cols()),n=list.length,per=Math.ceil(n/c),st=[],T=o.T,k=0,h='<section class="pssec" id="r-'+id+'"><header><h2>'+esc(title)+'</h2>'+(o.sub?'<span>'+o.sub+'</span>':'');
+ if(o.btn)h+='<button type="button" data-f="'+o.btn[0]+'">'+o.btn[1]+'</button>';
+ var box=function(g){var s=T&&T.by[g.id];return tile(g,s&&s.wins?s.wins+(s.wins>1?' wins':' win'):'')};
+ for(var i=0;i<c;i++){var m=Math.floor(n/c)+(i<n%c?1:0);st.push('<div class="stk">'+list.slice(k,k+m).map(box).join('')+'</div>');k+=m}
+ return h+'</header><div class="psgr" style="--c:'+c+'">'+st.join('')+'</div></section>'}
 function mine(){var v=LS('imp.vis',{})||{},f=LS('hub.fav',[])||[],ids=[].concat(Array.isArray(f)?f:[],v.ids||[]),seen={},out=[];ids.forEach(function(i){var g=byId[i]||bySlug[i];if(g&&!seen[g.id]){seen[g.id]=1;out.push(g)}});return out}
 function list(){var T=totals(),h='';
  if(q){var w=q.toLowerCase().split(/\s+/),R=GA.map(function(g){var n=g.name.toLowerCase(),a=(n+' '+room[g.id]+' '+(g.tag||'')+' '+(g.chips||[]).join(' ')).toLowerCase();return w.every(function(x){return a.indexOf(x)>=0})?[n.indexOf(q.toLowerCase())===0?0:n.indexOf(q.toLowerCase())>0?1:2,g]:0}).filter(Boolean).sort(function(a,b){return a[0]-b[0]}).map(function(x){return x[1]});
-  h=R.length?shelf('find',R.length+(R.length===1?' game':' games')+' found',R,{all:1,T:T}):'<p class="psno">Nothing in the cupboard matches “'+esc(q)+'”. Try a shorter word, or deal three at random above.</p>'}
- else{var rec=GA.filter(function(g){return T.by[g.id].last}).sort(function(a,b){return T.by[b.id].last-T.by[a.id].last}).slice(0,cols());
+  h=R.length?shelf('find',R.length+(R.length===1?' game':' games')+' found',R,{all:1,T:T}):'<p class="psno">No box says “'+esc(q)+'”. Try fewer letters, or a kind of game: dice, chess, words.</p>'}
+ else{var rec=GA.filter(function(g){return T.by[g.id].last}).sort(function(a,b){return T.by[b.id].last-T.by[a.id].last}).slice(0,cols()*2);
   if(rec.length>1)h+=shelf('recent','Played lately',rec,{all:1,T:T});
-  var M=mine();if(M.length)h+=shelf('mine','My shelf',M,{all:M.length<=cols()*2,T:T,btn:['edit','Edit shelf']});
-  SH.forEach(function(r,i){h+=shelf('s'+i,r.n,r.g,{T:T,sub:r.g.length+' games'})})}
+  var M=mine();if(M.length)h+=shelf('mine','My shelf',M,{T:T,btn:['edit','Change these']});
+  SH.forEach(function(r,i){h+=shelf('s'+i,r.n,r.g,{T:T,sub:r.g.length})})}
  var L=$('.pslist');L.innerHTML=h;watch(L);nav()}
-function nav(){$('.psrooms').innerHTML=SH.map(function(r,i){var k=window.__coverInk(r.g[0].slug);return '<button type="button" data-r="s'+i+'" style="--rc:'+(r.n==='Arcade'?'#3a3fa8':k[0])+';--ri:'+(r.n==='Brain Teasers'||r.n==='Math Gym'?'#1c120b':'#fff6e3')+'">'+esc(r.n)+'</button>'}).join('');spy()}
-function spy(){var cur='';if(!q)root.querySelectorAll('.pssec').forEach(function(s){if(s.getBoundingClientRect().top<200)cur=s.id.slice(2)});var ch=0;root.querySelectorAll('.psrooms button').forEach(function(b){var on=b.dataset.r===cur;if(on!==b.classList.contains('on')){b.classList.toggle('on',on);if(on)ch=b}});if(ch){var n=ch.parentNode;n.scrollTo({left:ch.offsetLeft-n.offsetLeft-60,behavior:motion()?'smooth':'auto'})}}
+function nav(){$('.psrooms').innerHTML=SH.map(function(r,i){var k=window.__coverInk(r.g[0].slug);return '<button type="button" data-r="s'+i+'" style="--rc:'+k[0]+'">'+esc(r.n)+'<i>'+r.g.length+'</i></button>'}).join('');spy()}
+function spy(){var cur='';if(!q)root.querySelectorAll('.pssec').forEach(function(s){if(s.getBoundingClientRect().top<240)cur=s.id.slice(2)});var ch=0;root.querySelectorAll('.psrooms button').forEach(function(b){var on=b.dataset.r===cur;if(on!==b.classList.contains('on')){b.classList.toggle('on',on);if(on)ch=b}});if(ch){var n=ch.parentNode;n.scrollTo({left:ch.offsetLeft-n.offsetLeft-60,behavior:motion()?'smooth':'auto'})}}
 function today(){var T=totals(),dg=daily(),lv=level(T),Q=quests(T),p=LS('imp.p',{})||{},last=GA.filter(function(g){return T.by[g.id].last}).sort(function(a,b){return T.by[b.id].last-T.by[a.id].last})[0];
  var L=last||bySlug.klondike,dn=Q.filter(function(x){return x[2]>=x[3]}).length;
- $('.psday').innerHTML='<button type="button" class="psbx" data-go2="'+L.slug+'">'+window.__cover(L.slug)+'<span><em>'+(last?'Carry on with':'Start with a classic')+'</em><strong>'+esc(L.name)+'</strong></span></button>'+
-  '<button type="button" class="psbx" data-id="'+dg.id+'">'+window.__cover(dg.slug)+'<span><em>Today’s game</em><strong>'+esc(dg.name)+'</strong></span></button>'+
-  '<div class="psbx"><div class="pshd"><strong style="margin:0">Today’s quests</strong><em>'+(dn===3?'All done, back tomorrow':'30 points each')+'</em></div><ul class="psq">'+Q.map(function(x){var ok=x[2]>=x[3];return '<li class="'+(ok?'ok':'')+'">'+esc(x[1])+'<span>'+(ok?'Done':x[3]>1?x[2]+' of '+x[3]:'')+'</span></li>'}).join('')+'</ul></div>';
+ $('.psnow').innerHTML='<button type="button" class="lid" data-go2="'+L.slug+'">'+window.__cover(L.slug).replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')+'<span><em>'+(last?'Still out on the table':'Never fails')+'</em><strong>'+esc(L.name)+'</strong><b>'+(last?'Carry on':'Play')+'</b></span></button>';
+ $('.psday').innerHTML='<div class="dg"><em>Today’s game</em>'+tile(dg,'')+'</div>'+
+  '<div class="psbx"><div class="pshd"><strong>Today’s list</strong><em>'+(dn===3?'All done. New list tomorrow.':'30 points each')+'</em></div><ul class="psq">'+Q.map(function(x){var ok=x[2]>=x[3];return '<li class="'+(ok?'ok':'')+'">'+esc(x[1])+'<span>'+(ok?'Done':x[3]>1?x[2]+' of '+x[3]:'')+'</span></li>'}).join('')+'</ul></div>';watch($('.psday'));
  var hb=D.getElementById('hubbar'),b=D.getElementById('pslv');
  if(hb&&!b){b=D.createElement('button');b.id='pslv';b.type='button';b.onclick=function(){var g=D.getElementById('impgear');if(g)g.click()};hb.insertBefore(b,D.getElementById('toolsb'))}
- if(b){b.innerHTML='<span class="rg" style="--p:'+lv.p+'">'+lv.l+'</span><span class="tx">'+lv.rank+'<small>'+lv.left+' points to level '+(lv.l+1)+'</small></span>';b.setAttribute('aria-label','Level '+lv.l+', '+lv.rank+', '+lv.left+' points to the next level. Open stats')}
+ if(b){b.innerHTML='<span class="rg" style="--p:'+lv.p+'">'+lv.l+'</span><span class="tx">'+lv.rank+'<small>'+lv.left+' points to go</small></span>';b.setAttribute('aria-label','Level '+lv.l+', '+lv.rank+', '+lv.left+' points to the next level. Open stats')}
  var seen=LS('ps.lv',0);if(seen&&lv.l>seen)setTimeout(function(){note(lv.l,'Level '+lv.l+' reached',lv.rank);[523,659,784,1047].forEach(function(f,i){snd(f,i*.1,.3)})},400);if(lv.l!==seen)SV('ps.lv',lv.l)}
 function all(){var y=scrollY;today();list();if(Math.abs(scrollY-y)>2)scrollTo(0,y)}
 function edit(){var b=D.getElementById('impsg');if(b)b.click()}
@@ -8728,7 +8734,7 @@ root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b
  if(d.go2){window.__goF?window.__goF(d.go2):window.__sheet(bySlug[d.go2],false);return}
  if(d.id){window.__sheet(byId[d.id],false);return}
  if(d.more){open[d.more]=!open[d.more];list();if(!open[d.more]){var s=D.getElementById('r-'+d.more);if(s&&s.getBoundingClientRect().top<0)s.scrollIntoView()}var nb=root.querySelector('[data-more="'+d.more+'"]');nb&&nb.focus({preventScroll:true});return}
- if(d.f==='edit'){edit();return}if(d.f==='stats'){var g=D.getElementById('impgear');if(g)g.click();return}
+ if(d.f==='edit'){edit();return}if(d.f==='look'){window.PSB.ask();return}if(d.f==='stats'){var g=D.getElementById('impgear');if(g)g.click();return}
  if(d.r){if(q){q='';$('#pss').value='';$('.pssr').classList.remove('has');list()}var t=D.getElementById('r-'+d.r);t&&t.scrollIntoView({behavior:motion()?'smooth':'auto'})}});
 var inp=$('#pss'),qt=0;
 function find(){q=inp.value.trim();$('.pssr').classList.toggle('has',!!inp.value);list();var f=$('.psfind');if(q&&f.getBoundingClientRect().top>70)scrollTo(0,f.offsetTop-60)}
@@ -8753,6 +8759,7 @@ function handOver(n){if(!location.hash.slice(1))return;var f=[].filter.call(D.qu
 function tell(){if(parent!==window&&/[?&]library\b/.test(location.search))try{parent.postMessage({type:'library:back',show:!location.hash.slice(1)},location.origin)}catch(e){}}
 tell();handOver(0);
 all();
+if(window.PSB&&PSB.label)$('#pslk').textContent='Arcade look: '+PSB.label();
 /* quicker start for people who have been here before */
 if(LS('lch.seen',0)&&window.__implt0)window.__implt0-=1500;
 /* the old welcome pop-up described buttons this screen no longer has */

@@ -1,0 +1,488 @@
+/* The look of PlaySomething!: a family's games cupboard. Painted shelves, printed boxes, paper labels.
+   One sheet for the home screen (@H), for the controls of every game (@G), or both (@B).
+   Run  python3 ui/build.py  after a change: it writes look.css. Produced by Jack Orville Rose Jr */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(barlow-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url(barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(barlow-cond-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(barlow-cond-700.woff2) format("woff2")}
+
+/* ---------------------------------------------------------------- the paint pots */
+@B{
+  --paint:#2b4459;   /* the cupboard, inside: every page */
+  --front:#3d5b72;   /* a drawer front: a button that waits */
+  --well:#1c2f40;    /* the back of the shelf: bars, fields, anything set in */
+  --paper:#f3efe4;   /* labels and notes: words on dark, and whatever is chosen */
+  --print:#15222d;   /* words on paper */
+  --pip:#c23329;     /* the red of the hearts: the one button that starts a game */
+  --board:#c99b5f;   /* the front edge of a shelf */
+  --faded:#b9c7d1;   /* second words */
+  --s1:4px;--s2:8px;--s3:14px;--s4:22px;--s5:36px;--s6:56px;
+  --t0:13px;--t1:15px;--t2:17px;--t3:21px;--t4:28px;--t5:42px;
+  --body:"Barlow","Segoe UI",system-ui,sans-serif;--label:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif;
+  /* the older sheets take their materials from these names */
+  --sans:var(--body);--serif:var(--label);--slab:var(--label);--gx-sans:var(--body);--gx-serif:var(--label);
+  --bg:var(--paint);--panel:var(--well);--panel2:var(--front);--line:rgba(243,239,228,.16);--txt:var(--paper);--mute:var(--faded);--brass:var(--paper);--brass2:var(--paper);--ink:var(--print);
+  --gx-bg:var(--paint);--gx-bg2:var(--well);--gx-raise:var(--front);--gx-line:rgba(243,239,228,.16);--gx-line2:rgba(243,239,228,.34);--gx-text:var(--paper);--gx-mute:var(--faded);--gx-faint:#8ea3b2;--gx-brass:var(--paper);--gx-brass-d:var(--faded);--gx-brass-t:rgba(243,239,228,.1);--gx-btn-pri:linear-gradient(var(--paper),var(--paper));--gx-ico-filter:grayscale(1) brightness(1.5);
+  --wall:linear-gradient(var(--paint),var(--paint));--hidet:linear-gradient(var(--well),var(--well));--papr:linear-gradient(var(--paper),var(--paper));
+  --k-wood:linear-gradient(var(--front),var(--front)) 1 fill/1px/0 stretch;--k-brass:linear-gradient(var(--paper),var(--paper)) 1 fill/1px/0 stretch;--k-ivory:linear-gradient(var(--paper),var(--paper)) 1 fill/1px/0 stretch;
+  --k-red:linear-gradient(var(--pip),var(--pip)) 1 fill/1px/0 stretch;--k-green:linear-gradient(#2f6b4f,#2f6b4f) 1 fill/1px/0 stretch;--k-well:linear-gradient(var(--well),var(--well)) 1 fill/1px/0 stretch;
+  --k-label:linear-gradient(var(--paper),var(--paper)) 1 fill/1px/0 stretch;--k-name:none;--k-frame:none;--k-book:linear-gradient(var(--well),var(--well)) 1 fill/1px/0 stretch;
+  --foil:linear-gradient(var(--paper),var(--paper));--cream:var(--paper);--soft:var(--faded);--dark:var(--print);--lift:none;
+}
+
+/* ---------------------------------------------------------------- both: square, flat, still */
+@H :is(#hubbar,#ps2,#sheet,#impvp,#imppn,#lch,#lchw,#catpop,#advov,#tourov,#tdd,#pslv,#psbc,#pscw,#pstoast,#ui50top),
+@H :is(#hubbar,#ps2,#sheet,#impvp,#imppn,#lch,#lchw,#catpop,#advov,#tourov,#tdd,#psbc,#pscw,#pstoast) *,
+@G :is(#homebar,#hud,#boardbar,#deckbar,#menu,#picker,#modal,#tdd,#hmdd,#svpop,#decksheet,#hssheet,#howov,#toast,#nowbar,#peekbar,#advov,#tourov,#erc,#hsov,#xpn,#mpn,#pscpop,#bar),
+@G :is(#homebar,#hud,#boardbar,#deckbar,#menu,#picker,#modal,#tdd,#hmdd,#svpop,#howov,#toast,#nowbar,#advov,#tourov,#erc,#hsov,#bar) *:not(.card *):not(.card):not(.pc):not(.ch):not(canvas):not(svg *){border-radius:0;text-shadow:none}
+@G :is(#ctl,#menu,#picker) button:not(.ch){border-radius:0;text-shadow:none}
+@H :is(#hubbar,#ps2,#sheet,#impvp,#imppn,#lchw,#advov,#tourov,#tdd) button,@G :is(#homebar,#menu,#picker,#modal,#tdd,#hmdd,#svpop,#boardbar) :is(button,a){filter:none;text-shadow:none;box-shadow:none}
+@B :focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+@B :is(.sel,.on,.cur,.pri,.go,[aria-pressed=true]):focus-visible{outline-color:#ffd24d}
+
+/* ================================================================ HOME */
+@H{background:var(--paint);scroll-padding-top:var(--s6)}
+@H body{background:none;font:500 var(--t1)/1.45 var(--body);color:var(--paper)}
+@H body::before{background:var(--paint)}
+@H .wrap{max-width:1320px;padding:0 28px}
+@H #hubbar{background:var(--well);box-shadow:none;border:0}
+@H #hubbar .ttl{background:none;-webkit-text-fill-color:currentColor;color:var(--paper);filter:none;font:700 24px/1 var(--label);letter-spacing:0;padding-left:20px}
+@H #hubbar #toolsb{border-image:none;background:none;color:var(--paper);width:48px;height:48px}
+@H #hubbar #toolsb:hover{background:var(--front)}
+@H #pslv{border:0;border-image:none;background:none;height:48px;padding:0 10px;gap:10px}
+@H #pslv:hover{background:var(--front);filter:none}
+@H #pslv .rg{background:var(--paper);color:var(--print);width:30px;height:30px;font:700 18px/30px var(--label);box-shadow:none}
+@H #pslv .tx{font:600 var(--t1)/1.15 var(--body)}
+@H #pslv small{font:500 var(--t0)/1.2 var(--body);color:var(--faded)}
+@H #ui50top#ui50top{background:var(--paper);color:var(--print);border-radius:0;box-shadow:none;width:46px;height:46px;font:700 22px/1 var(--body);bottom:30px}
+
+@H #ps2#ps2#ps2{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;padding-top:var(--s5)}
+@H .psnow{grid-column:1/6}
+@H .psmat{grid-column:6/13;padding-left:20px}
+@H .psday{grid-column:1/9}
+@H #psc{grid-column:9/13}
+@H .psfind{grid-column:1/3}
+@H .pslist,@H .psextra,@H .psfoot{grid-column:3/13;min-width:0}
+
+/* the box on the table: the biggest thing here, because carrying on is what most visits are for */
+@H .lid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);width:100%;padding:0;border:0;background:var(--well);color:var(--paper);text-align:left;align-items:stretch;min-height:232px}
+@H .lid .pscv{height:100%;width:100%;aspect-ratio:auto;box-shadow:none}
+@H .lid>span{display:flex;flex-direction:column;padding:var(--s3) var(--s4) var(--s4);min-width:0}
+@H .lid em{font:500 var(--t1)/1.3 var(--body);color:var(--faded)}
+@H .lid strong{font:700 34px/1 var(--label);margin:var(--s1) 0 var(--s3);overflow-wrap:anywhere}
+@H .lid b{margin-top:auto;background:var(--pip);color:#fff;font:700 var(--t3)/1 var(--label);padding:15px 18px;text-align:center}
+@H .lid:hover b{background:#a92a21}
+@H .lid:active b{background:#8f221a}
+
+/* deal me three */
+@H .psmat{margin:0;border:0;border-image:none;background:none;box-shadow:none;display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.35fr);gap:var(--s4);align-items:center;padding-top:0;padding-bottom:0;padding-right:0}
+@H .psmat::before,@H .psmat::after{content:none}
+@H .psmat h1{background:none;-webkit-text-fill-color:currentColor;color:var(--paper);filter:none;font:700 var(--t5)/.98 var(--label);margin:0 0 var(--s2);letter-spacing:0}
+@H .psmat p{color:var(--faded);font:500 var(--t1)/1.4 var(--body);margin:0 0 var(--s3)}
+@H .psmood{gap:0 var(--s3);margin:0 0 var(--s3)}
+@H .psmood button{border:0;border-image:none;background:none;height:44px;padding:0;font:600 var(--t2)/1 var(--body);color:var(--faded);min-width:44px;text-align:left}
+@H .psmood button:hover{color:var(--paper);filter:none}
+@H .psmood button[aria-pressed=true]{border-image:none;color:var(--paper);font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+@H .psgo{border:0;border-image:none;background:var(--front);color:var(--paper);height:50px;padding:0 22px;font:700 var(--t3)/1 var(--label);transform:none}
+@H .psgo:hover{background:#4a6a83;filter:none}
+@H .psgo:active{background:var(--well);filter:none;transform:none}
+@H .pshand{gap:12px;padding:0}
+@H .psdc{max-width:158px}
+@H .psdc>span{box-shadow:0 1px 0 rgba(0,0,0,.35)}
+@H .psfr{background:var(--paper);padding:0;color:var(--print)}
+@H .psfr .pscv{box-shadow:none}
+@H .psfr b{font:700 var(--t3)/1 var(--label);margin:10px 10px 4px}
+@H .psfr i{font:500 var(--t0)/1.3 var(--body);margin:0 10px;color:#4a5a66}
+@H .psfr u{font:600 var(--t0)/1 var(--body);color:#4a5a66;margin:auto 10px 10px}
+
+/* today: one box, one list in pencil, one note from Winifred */
+@H .psday{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;margin:var(--s5) 0 0;align-items:start}
+@H .psday .dg>em,@H .psday .pshd strong,@H #psc>button{font:600 var(--t1)/1.3 var(--body);color:var(--paper);font-style:normal;margin:0}
+@H .psday .dg>em{display:block;margin-bottom:var(--s2)}
+@H .psday>div.psbx{background:none;color:var(--paper);padding:0;box-shadow:none}
+@H .psday>div.psbx::before{content:none}
+@H .psday>div.psbx em{font:500 var(--t0)/1.3 var(--body);color:var(--faded)}
+@H .psq{gap:0;margin:var(--s1) 0 0}
+@H .psq li{font:500 var(--t1)/1.3 var(--body);color:var(--paper);padding:4px 0}
+@H .psday>div.psbx .psq span{color:var(--faded);font-size:var(--t0);margin-left:var(--s2)}
+@H .psday .psq li::before{width:14px;height:14px;border:2px solid var(--faded);border-radius:0;box-shadow:none;background:none}
+@H .psday .psq li.ok{color:var(--faded);text-decoration:line-through}
+@H .psday .psq li.ok::before{background:var(--faded);border-color:var(--faded)}
+@H #psc{margin:var(--s5) 0 0}
+@H #psc>button{border:0;background:var(--paper);color:var(--print);padding:12px 14px 13px;font-weight:700}
+@H #psc>button small{font:500 var(--t0)/1.4 var(--body);color:#43535f;opacity:1;margin-top:2px}
+@H #psc>button:hover{background:#fff}
+
+/* find a box: a list of the shelves on the inside of the door */
+@H .psfind{position:sticky;top:calc(var(--nh,52px) + 14px);display:block;background:none;box-shadow:none;border:0;padding:0;margin:var(--s6) 0 0;z-index:40}
+@H .pssr{margin:0 0 var(--s2)}
+@H .pssr input#pss{border:0;border-image:none;background:var(--well);color:var(--paper);height:46px;font:500 16px/1 var(--body);padding:0 38px 0 38px;box-shadow:inset 0 -2px 0 var(--faded)}
+@H .pssr input#pss:focus{box-shadow:inset 0 -3px 0 var(--paper);outline:0}
+@H .pssr input::placeholder{color:var(--faded)}
+@H .pssr svg{color:var(--faded);left:11px;top:14px}
+@H .psrooms{display:block;-webkit-mask-image:none;mask-image:none;padding:0;overflow:visible}
+@H .psrooms button{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);width:100%;height:auto;min-height:33px;padding:6px 10px 6px 11px;border:0;border-image:none;background:none;color:var(--faded);font:600 var(--t1)/1.25 var(--body);text-align:left;white-space:normal}
+@H .psrooms button i{font:500 var(--t0)/1 var(--body);font-style:normal;color:#93a7b5;font-variant-numeric:tabular-nums}
+@H .psrooms button:hover{color:var(--paper);background:none;filter:none}
+@H .psrooms button.on{border-image:none;background:var(--paper);color:var(--print);font-weight:700}
+@H .psrooms button.on i{color:#43535f}
+
+/* the shelves */
+@H .pslist{margin-top:var(--s6)}
+@H .pssec{margin:0 0 var(--s5);scroll-margin-top:calc(var(--nh,52px) + 16px)}
+@H .pssec header{border:0;margin:0 0 var(--s3);padding:0;align-items:baseline;gap:10px}
+@H .pssec h2{border:0;border-image:none;padding:0;filter:none;color:var(--paper);font:700 var(--t4)/1 var(--label)}
+@H .pssec header span{color:var(--faded);font:500 var(--t1)/1 var(--body);font-variant-numeric:tabular-nums}
+@H .pssec header button{border:0;border-image:none;background:none;color:var(--faded);font:600 var(--t1)/1 var(--body);height:44px;margin-top:-14px;margin-bottom:-14px;text-decoration:underline;text-underline-offset:4px}
+@H .pssec header button:hover{color:var(--paper)}
+@H .psgr{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:0 14px;overflow:visible;padding:0;border:0;padding-bottom:16px;background:linear-gradient(rgba(255,214,160,.34) 0 2px,transparent 2px),url(../real/u-walnut.webp) 0 0/512px 128px;background-size:100% 16px,512px 128px;background-position:0 100%,0 100%;background-repeat:no-repeat,repeat-x;isolation:auto}
+@H .stk{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-width:0}
+
+/* the box: picture on the end, name along the side, and the line where the lid sits over the tray */
+@H .psg{display:grid;grid-template-columns:66px minmax(0,1fr) auto;align-items:center;width:100%;height:50px;padding:0;color:var(--ri);background:linear-gradient(transparent 0 38px,rgba(0,0,0,.34) 38px 39px,rgba(0,0,0,.13) 39px),var(--rc);transition:transform .12s ease-out}
+@H .psg::before,@H .psg::after{content:none}
+@H .psg .lb{width:66px;height:50px;aspect-ratio:auto;margin:0;box-shadow:none;transform:none;background:var(--rc)}
+@H .psg .lb::after{content:none}
+@H .psg .lb .pscv{width:66px;height:50px}
+@H .psg .nm{display:block;height:auto;border:0;border-image:none;margin:-10px 0 0;padding:0 8px 0 12px;color:inherit;text-align:left;font:700 20px/1 var(--label);letter-spacing:.005em}
+@H .psg .st{position:static;border:0;border-image:none;color:inherit;background:none;font:600 var(--t0)/1 var(--body);padding:0 10px 0 0;margin-top:-10px;white-space:nowrap}
+@H .psg:active .lb{transform:none}
+@media(hover:hover){@H .psg:hover{transform:translateX(9px)}@H .psg:hover .lb{transform:none}}
+@H .psg:focus-visible{position:relative;z-index:2}
+
+@H .psextra{margin:var(--s3) 0 0;gap:14px}
+@H .psextra button{border:0;border-image:none;box-shadow:none;background:var(--well);color:var(--paper);padding:18px 20px 20px;min-height:0}
+@H .psextra .ad,@H .psextra .bt{background:var(--well)}
+@H .psextra button:hover{background:var(--front)}
+@H .psextra b{font:700 var(--t3)/1 var(--label)}
+@H .psextra span{font:500 var(--t1)/1.4 var(--body);color:var(--faded);opacity:1}
+@H .psno{font:500 var(--t2)/1.5 var(--body);color:var(--paper);padding:var(--s4) 0 var(--s6)}
+@H .psfoot{border:0;text-align:left;color:var(--faded);margin:var(--s4) 0 var(--s6);padding:0;font:500 var(--t0)/1.6 var(--body)}
+@H .psfoot button{border:0;border-image:none;background:none;color:var(--paper);font:600 var(--t1)/1 var(--body);min-height:44px;padding:0;margin:0 22px 0 0;text-decoration:underline;text-underline-offset:4px}
+
+/* ---- the lid of one box, turned over ---- */
+@H #sheet{background:rgba(15,26,36,.78);-webkit-backdrop-filter:none;backdrop-filter:none}
+@H #sheet .panel{background:var(--paint);border:0;border-image:none;padding:22px 24px 24px;color:var(--paper);animation:none;box-shadow:none}
+@H #sheet .pic{box-shadow:none;width:176px}
+@H #sheet h2{background:none;-webkit-text-fill-color:currentColor;color:var(--paper);filter:none;font:700 34px/1 var(--label)}
+@H #sheet .tg{color:var(--faded);font:500 var(--t1)/1.4 var(--body)}
+@H #sheet .pc{border:0;border-image:none;background:none;color:var(--faded);padding:0 12px 0 0;font:500 var(--t1)/1.5 var(--body)}
+@H #sheet .pl{color:var(--paper);font:600 var(--t1)/1.3 var(--body)}
+@H #sheet ul{background:none;color:var(--paper);box-shadow:none;padding:0 0 0 18px}
+@H #sheet #impsheetst{background:none;color:var(--faded);padding:0}
+@H #sheet .go,@H #sheet .no,@H #sheet .impc{border:0;border-image:none;background:var(--front);color:var(--paper)}
+@H #sheet .no{background:none;color:var(--faded);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+@H #sheet #play.go{background:var(--pip);color:#fff;border-image:none;font:700 24px/1 var(--label);min-height:58px;filter:none}
+@H #sheet #play.go:hover{background:#a92a21}
+@H #sheet #play.go small{color:#fff}
+@H :is(#lchw,#lch) .bx,@H #imppn .ib,@H #catpop .pp{background:var(--paint);border-image:none;border:0;box-shadow:none}
+@H :is(#advov,#tourov,#impvp){background:var(--paint)}
+@H :is(#advov,#tourov) :is(h1,h2){font:700 30px/1 var(--label)}
+@H #pstoast{background:var(--paper);color:var(--print);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s ease-out}
+@H #pstoast i{background:var(--pip);color:#fff;font:700 20px/40px var(--label);width:40px;height:40px;text-align:center}
+
+/* ---- which look for the arcade: five pictures of the same moment ---- */
+#psbc{position:fixed;inset:0;z-index:2147483646;background:#2b4459;color:#f3efe4;display:flex;overflow:auto;padding:28px 20px;font:500 15px/1.45 "Barlow",system-ui,sans-serif}
+#psbc>div{margin:auto;width:100%;max-width:1060px}
+#psbc h2{font:700 34px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:0 0 6px;color:inherit}
+#psbc p{margin:0 0 20px;color:#b9c7d1}
+#psbc .g{margin:0;padding:0;border:0;background:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#psbc button{border:0;border-radius:0;padding:0 0 14px;background:#1c2f40;color:#f3efe4;text-align:left;cursor:pointer;display:block;font:inherit;min-height:44px}
+#psbc button.on{background:#f3efe4;color:#15222d}
+#psbc button:hover{outline:3px solid #f3efe4}
+#psbc button:focus-visible{outline:4px solid #ffd24d;outline-offset:2px}
+#psbc button:disabled{opacity:.4;cursor:default;outline:0}
+#psbc img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+#psbc b{display:block;font:700 21px/1 "Barlow Condensed","Arial Narrow",sans-serif;margin:12px 12px 4px}
+#psbc span{display:block;margin:0 12px;font-size:13px;line-height:1.35;opacity:.85}
+@media(max-width:820px){#psbc .g{grid-template-columns:1fr;gap:8px}#psbc button{display:grid;grid-template-columns:104px 1fr;grid-template-rows:auto 1fr;padding:0;min-height:65px}#psbc img{grid-row:1/3;height:65px;aspect-ratio:auto}#psbc b{margin:11px 12px 2px}}
+
+/* ---- Winifred's cupboard ---- */
+#pscw#pscw{background:rgba(15,26,36,.8)}
+#pscw#pscw .bx{background:#f3efe4;color:#15222d;font:500 16px/1.5 "Barlow",system-ui,sans-serif}
+#pscw#pscw h2{font:700 32px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#15222d}
+#pscw#pscw h3{font:700 21px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#15222d;border:0;margin:28px 0 8px}
+#pscw#pscw a{background:#2b4459;color:#f3efe4;border:0;min-height:44px;padding:11px 12px;font-weight:600;margin:3px 0}
+#pscw#pscw a.y{background:#2f6b4f}
+#pscw#pscw .x{background:#15222d;color:#f3efe4;min-height:44px;font:600 15px/1 "Barlow",system-ui,sans-serif}
+#pscw#pscw .st div{border:0;background:#e2dccb;padding:10px}
+#pscw#pscw .st div.y{border:0;background:#2f6b4f;color:#fff}
+#pscw#pscw .days i{background:#d6cfbc}#pscw#pscw .days i.y{background:#2f6b4f}
+#pscw#pscw summary{min-height:36px;padding:6px 0}
+
+/* ---- home, narrower ---- */
+@media(max-width:1180px){
+ @H .psnow{grid-column:1/13}@H .psmat{grid-column:1/13;padding-left:0;margin-top:var(--s5)}
+ @H .lid{grid-template-columns:300px minmax(0,1fr)}
+ @H .psfind{grid-column:1/4}@H .pslist,@H .psextra,@H .psfoot{grid-column:4/13}
+}
+@media(max-width:860px){
+ @H .wrap{padding:0 14px}
+ @H #ps2#ps2#ps2{display:block;padding-top:14px}
+ @H .psday{margin-top:var(--s4)}@H #psc{margin-top:var(--s4)}
+ @H .psmat{margin-top:var(--s4)}
+ @H .psfind{top:var(--nh,52px);background:var(--paint);margin:var(--s4) -14px 0;padding:10px 14px 0}
+ @H .psrooms{display:flex;overflow-x:auto;gap:0;margin:0 -14px;padding:0 6px;-webkit-mask-image:none;mask-image:none}
+ @H .psrooms button{width:auto;flex:none;white-space:nowrap;min-height:44px;align-items:center;padding:0 9px}
+ @H .psrooms button i{display:none}
+ @H .pslist{margin-top:var(--s4)}
+ @H .pssec{scroll-margin-top:calc(var(--nh,52px) + 116px)}
+}
+@media(max-width:640px){
+ @H .lid{grid-template-columns:44% minmax(0,1fr);min-height:172px}
+ @H .lid>span{padding:10px 12px 12px}@H .lid strong{font-size:27px}@H .lid b{padding:15px 8px}
+ @H .psmat{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+ @H .psmat h1{font-size:34px}
+ @H .psmat p{display:none}
+ @H .psmood{margin:0;padding:0;gap:0 18px;flex-wrap:wrap;overflow:visible}
+ @H .psmood button{height:44px}
+ @H .psgo{width:100%;margin-top:6px}
+ @H .psdc{max-width:none}
+ @H .psday{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+ @H .pssec{margin-bottom:var(--s4)}
+ @H .psgr{gap:0 8px}
+ @H .psg{grid-template-columns:50px minmax(0,1fr);height:50px;background:linear-gradient(transparent 0 38px,rgba(0,0,0,.34) 38px 39px,rgba(0,0,0,.13) 39px),var(--rc)}
+ @H .psg .lb,@H .psg .lb .pscv{width:50px;height:50px}
+ @H .psg .nm{font-size:17px;padding:0 5px 0 8px;line-height:.95}
+ @H .psg .st{display:none}
+ @H .psextra{grid-template-columns:minmax(0,1fr);gap:8px}
+ @H #sheet .pic{width:124px}@H #sheet h2{font-size:28px}
+ @H .psfoot{margin-bottom:var(--s6)}
+}
+/*WOOD*/
+@H .psgr{background:none;position:relative;padding-bottom:17px}
+@H .psgr::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;height:17px;background:linear-gradient(rgba(255,219,170,.5) 0 2px,rgba(255,219,170,.08) 2px 12px,rgba(0,0,0,.3) 12px),url(../real/u-wall.webp) 0 0/900px;filter:brightness(1.55)}
+@H .psnow .lid{border:12px solid transparent;border-image:url(../real/u-wall.webp) 60/12px/0 round;filter:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+/*GAMES*/
+/* ================================================================ INSIDE A GAME
+   The table is the show: everything around it is one dark strip above and one below. */
+@G #homebar{background:var(--well);box-shadow:none;border:0}
+@G #homebar .nav>:is(a.hm,button){border:0;border-image:none;background:none;color:var(--paper);filter:none;width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px}
+@G #homebar .nav>:is(a.hm,button):hover{background:var(--front)}
+@G #homebar .nav>button.on{border-image:none;background:var(--paper);color:var(--print)}
+@G #homebar .nav>.ttl{color:var(--paper);font:700 21px/1.05 var(--label)}
+@G #homebar .nav>.ttl[data-sub]::after{color:var(--faded);font:500 var(--t0)/1.25 var(--body)}
+@G #homebar .nav>#msv[data-n]:not([data-n="0"])::after{background:var(--paper);color:var(--print);top:2px;right:2px}
+
+/* the score: one line you can read across, not a row of framed boxes */
+@G #hud{background:var(--well);gap:0 30px;padding:4px 16px 8px;justify-content:center;margin:0}
+@G #hud .cell{flex:0 1 auto;min-width:0;width:auto;max-width:none;display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:7px;background:none;border:0;border-image:none;box-shadow:none;padding:0}
+@G #hud .cell small{font:500 var(--t0)/1.3 var(--body);color:var(--faded);white-space:nowrap}
+@G #hud .cell b{font:700 var(--t3)/1.2 var(--label);font-variant-numeric:lining-nums tabular-nums;color:var(--paper);white-space:nowrap}
+@G #hud .cell b.warn{color:#ff9d90}
+@G #boardbar{padding:6px 10px;gap:6px;background:none}
+@G #boardbar button{border:0;border-image:none;background:var(--front);color:var(--paper);height:38px;font:600 var(--t1)/1 var(--body)}
+@G #deckbar .gxst{background:var(--well);border:0}
+@G #bar{background:var(--well);padding:8px 8px max(26px,env(safe-area-inset-bottom));gap:6px}
+@G #bar button,@G #ctl button:not(.ch):not(.tbl){border:0;border-image:none;background:var(--front);box-shadow:none;color:var(--paper);font-family:var(--body);filter:none}
+@G #bar button:hover,@G #ctl button:not(.ch):not(.tbl):hover{background:#4a6a83}
+@G #bar button.on{background:var(--paper);color:var(--print)}
+@G :is(#bar button.go,#bar button.pulse,#bar button.pri,#ctl button.pri,#ctl button.go,#bar .a.pri):not(.ch){background:var(--pip);color:#fff}
+@G :is(#bar button.go,#bar button.pulse,#bar button.pri)>span{filter:none}
+@G :is(#bar button.fold,#ctl button.fold,#ctl button.bad){background:var(--well);color:#ffb3a8;box-shadow:inset 0 0 0 2px #ffb3a8}
+@G :is(#bar,#ctl) button:not(.ch):disabled{background:none;color:var(--faded);opacity:.6;box-shadow:inset 0 0 0 1px rgba(243,239,228,.2)}
+@G #toast.on,@G #toast:not(:empty){background:var(--paper);color:var(--print);border:0;box-shadow:0 6px 18px rgba(0,0,0,.35);font:600 var(--t1)/1.35 var(--body)}
+
+/* before a game: the lid, the button, then the choices */
+@G :is(#menu,#picker,#decksheet,#hssheet,#lch,#howov,#mpn,#xpn){background:var(--paint);color:var(--paper)}
+@G :is(#menu,#picker) .mwrap{max-width:720px}
+@G :is(#menu,#picker) h1{position:relative;background:none;box-shadow:none;color:var(--paper);font:700 38px/1 var(--label);padding:16px 60px 6px 0;margin:0;align-items:center;gap:var(--s3);min-height:0}
+@G :is(#menu,#picker) h1 .gxem{border:0;border-image:none;background:var(--lid,none) center/cover no-repeat;width:112px;height:84px;font-size:0;flex:none}
+@G :is(#menu,#picker) .tag{color:var(--paper);font:500 var(--t2)/1.45 var(--body);margin:var(--s2) 0 var(--s4);max-width:56ch}
+@G #menu .prompt{display:none}
+@G #menu em.new,@G #menu .opt em{display:none}
+@G #menu .howbtn{background:none;border:0;border-image:none;border-bottom:1px solid rgba(243,239,228,.18);color:var(--paper);min-height:50px;padding:0 4px 0 0;margin:0;font:600 var(--t2)/1.2 var(--body)}
+@G #menu .howbtn:hover{background:var(--well)}
+@G #menu .links{gap:0 20px;margin:var(--s2) 0;flex-wrap:wrap}
+@G #menu .links a,@G #menu .xlink{border:0;border-image:none;background:none;color:var(--faded);font:600 var(--t1)/1 var(--body);padding:0;height:44px;min-height:44px}
+@G #menu .links a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+@G #menu :is(.acc,details,.codebox,.btnleg),@G #menu .acc.open{background:none;box-shadow:none;outline:0;border:0;border-bottom:1px solid rgba(243,239,228,.18);padding:0;margin:0}
+@G #menu details summary{min-height:50px;font:600 var(--t2)/1.2 var(--body);color:var(--paper);flex-direction:row}
+@G #menu details summary::before{border-color:var(--faded)}
+@G #menu details p,@G #menu .how p{color:var(--paper);font:500 var(--t1)/1.55 var(--body);max-width:62ch}
+@G #menu .how{background:none;color:var(--paper);box-shadow:none;border:0;padding:0}
+@G #menu .prompt b,@G #menu .how p b,@G #menu details p b{color:var(--paper);font-weight:700}
+@G #menu .acc-h{min-height:56px;padding:0 4px 0 0;color:var(--paper);font:700 var(--t3)/1.1 var(--label)}
+@G #menu .acc-h i{border-color:var(--faded)}
+@G #menu .acc-b{padding:2px 0 var(--s4)}
+@G #menu h2{font:700 var(--t3)/1.1 var(--label);color:var(--paper);margin:var(--s4) 0 var(--s2)}
+@G #menu .modes{gap:6px;grid-template-columns:repeat(auto-fill,minmax(164px,1fr))}
+@G #menu .opt,@G :is(#menu,#picker) .bd2{border:0;border-image:none;background:var(--front);color:var(--paper);filter:none}
+@G #menu .opt:hover,@G :is(#menu,#picker) .bd2:hover{background:#4a6a83}
+@G #menu .opt b{font:700 var(--t2)/1.15 var(--body);color:inherit}
+@G #menu .opt small,@G :is(#menu,#picker) .bd2 small{font:500 var(--t0)/1.35 var(--body);color:#d6dfe5}
+@G #menu .opt.sel,@G :is(#menu,#picker) .bd2.sel{border-image:none;background:var(--paper);color:var(--print);box-shadow:none}
+@G :is(#menu,#picker) :is(.opt,.bd2).sel small{color:#43535f}
+@G #menu :is(.opt,.bd2)::after{border-radius:0;width:14px;height:14px}
+@G #menu :is(.opt,.bd2):not(.sel)::after{display:none}
+@G #menu :is(.opt,.bd2).sel::after{background-color:transparent;border:0;width:18px;height:18px;background-size:18px}
+@G #menu .row{box-shadow:none;border:0;border-bottom:1px solid rgba(243,239,228,.12);padding:12px 0}
+@G #menu .row .lab b,@G #menu .row .lab2{color:var(--paper);font:600 var(--t2)/1.3 var(--body)}
+@G #menu .row .lab small,@G #menu .row>small{color:var(--faded);font:500 var(--t0)/1.4 var(--body)}
+@G #menu .seg{border:0;border-image:none;background:var(--well);padding:3px;gap:2px}
+@G #menu .seg>button{color:var(--faded);font:600 var(--t1)/1.1 var(--body);min-height:40px;min-width:44px;border:0}
+@G #menu .seg>button:hover{color:var(--paper)}
+@G #menu .seg>button.sel{border-image:none;background:var(--paper);color:var(--print);box-shadow:none}
+@G #menu .row.cur .seg{border-image:none;background:none;padding:0;gap:6px}
+@G #menu .row.cur .seg>button{border-image:none;background:var(--front);color:var(--paper)}
+@G #menu .row.cur .seg>button.sel{background:var(--paper);color:var(--print)}
+@G :is(#menu,#picker) .chips button{border:0;border-image:none;background:var(--front);color:var(--paper);height:44px;min-height:44px;filter:none}
+@G :is(#menu,#picker) .chips button.sel{background:var(--paper);color:var(--print);border-image:none}
+/* fifty levels: the open ones are printed, the locked ones are holes in the shelf */
+@G #menu .lvg{gap:4px}
+@G #menu .lvg .lv{border:0;border-image:none;background:var(--front);color:var(--paper);font:700 var(--t2)/1 var(--label)}
+@G #menu .lvg .lv.lock{border-image:none;background:var(--well);color:#7f95a5;opacity:1}
+@G #menu .lvg .lv.sel{border-image:none;background:var(--paper);color:var(--print)}
+@G #menu .codein input{border:0;border-image:none;background:var(--well);color:var(--paper);min-height:44px}
+@G #menu :is(#mCopy,#mLoad,.unl){border:0;border-image:none;background:var(--front);color:var(--paper);min-height:44px}
+@G #menu .stats .stat,@G #menu .stats>:is(span,b){border:0;border-image:none;background:none;padding:0;justify-content:flex-start;text-align:left;color:var(--faded)}
+@G #menu .stats .stat small{color:var(--faded);font:500 var(--t0)/1.3 var(--body)}
+@G #menu .stats .stat b,@G #menu .stats>b{color:var(--paper);font:700 var(--t3)/1.2 var(--label)}
+@G #menu #ui50rs{border:0;border-image:none;background:none;color:var(--faded);text-decoration:underline;text-underline-offset:4px;padding:0;min-height:44px}
+@G .svr{background:var(--well);box-shadow:none;outline:0;border:0}
+@G .svb{border:0;border-image:none;background:var(--front);color:var(--paper);min-height:44px;padding:0 16px}
+@G #menu :is(.impx,.imph){border:0;border-image:none;background:var(--front);color:var(--paper);width:44px;height:44px;filter:none}
+
+/* one red button. When a game is waiting, that is the one to go back to it */
+@G :is(#menu,#picker) .startbar{background:var(--well);box-shadow:none;padding:12px 16px max(28px,env(safe-area-inset-bottom))}
+@G #menu :is(#mStart,#mResume,.startbar .pri,.startbar button){border:0;border-image:none;background:var(--pip);color:#fff;font:700 24px/1 var(--label);height:56px;min-height:56px;filter:none;box-shadow:none;max-width:420px}
+@G #menu :is(#mStart,#mResume,.startbar button):hover{background:#a92a21}
+@G #menu .seg>#mResume{max-width:none;color:#fff}
+@G #menu:has(#mResume) #mStart{background:var(--front);color:var(--paper);height:50px;min-height:50px;font-size:var(--t3)}
+@G #menu:has(#mResume) #mStart:hover{background:#4a6a83}
+@G #picker .startbar button{border:0;border-image:none;background:var(--front);color:var(--paper);filter:none}
+@G #picker .startbar button.pri,@G #picker .startbar button:first-child{border-image:none;background:var(--pip);color:#fff}
+@G #menu #peekbar{background:var(--well);box-shadow:none}
+@G #menu #peekbar button{border:0;border-image:none;background:var(--front);color:var(--paper);height:44px;filter:none}
+@G #menu #peekbar button.pri{border-image:none;background:var(--pip);color:#fff}
+
+/* drawers, saved games, the end of a game */
+@B #tdd,@G #hmdd,@G #svpop,@G #modal .mb,#pscpop .pcp,@B :is(#erc,#hsov) .bx{background:var(--paint);border:0;border-image:none;box-shadow:0 10px 34px rgba(0,0,0,.45);color:var(--paper)}
+@B #tdd #tools>button{border:0;border-image:none;background:var(--front);filter:none;color:var(--paper)}
+@B #tdd #tools>button::after{font:600 var(--t0)/1.2 var(--body);color:var(--paper)}
+@G #hmdd .ct,@G #svpop .svh{color:var(--faded);font:600 var(--t1)/1.2 var(--body)}
+@G #hmdd a,@G #hmdd .gl a{border:0;border-image:none;background:none;color:var(--paper);padding:0 14px 0 0;min-height:36px;font:600 var(--t2)/1 var(--label)}
+@G #hmdd a:hover{text-decoration:underline;text-underline-offset:4px}
+@G #hmdd .gl a.cur{border-image:none;background:var(--paper);color:var(--print);padding:0 10px;margin-right:14px}
+@G #modal{background:rgba(15,26,36,.72);-webkit-backdrop-filter:none;backdrop-filter:none}
+@G #modal .mb{padding:26px 26px 24px;text-align:left}
+@G #modal .mb h2{background:none;-webkit-text-fill-color:currentColor;color:var(--paper);filter:none;font:700 38px/1 var(--label);text-align:left}
+@G #modal .mb p{color:var(--paper);font:500 var(--t2)/1.5 var(--body);text-align:left}
+@G #modal .mb button{border:0;border-image:none;background:var(--front);color:var(--paper);height:52px;font:600 var(--t2)/1.1 var(--body);filter:none}
+@G #modal .mb button.pri{border-image:none;background:var(--pip);color:#fff}
+@media(max-width:640px){
+ @G #hud{gap:0 16px;padding:4px 8px 7px;flex-wrap:nowrap}
+ @G #hud .cell b{font-size:18px}@G #hud .cell small{font-size:12px}
+ @G :is(#menu,#picker) h1{font-size:31px;padding-right:52px}
+ @G :is(#menu,#picker) h1 .gxem{width:88px;height:66px}
+ @G #menu #opts>.opt{width:100%}
+ @G #menu .modes{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){@B *{transition-duration:.01ms;animation-duration:.01ms}}
+
+/* second pass */
+@G #hud{width:100%;max-width:none;box-sizing:border-box}
+@G #hud .cell b{transform:none;scale:none;animation:none}
+@G #boardbar{background:var(--well);margin:0;padding:0 10px 8px}
+@G #menu .acc.open .acc-h,@G #menu .acc-h{background:none}
+@G #ctl{padding-bottom:max(26px,env(safe-area-inset-bottom))}
+@G #menu .lvg{counter-reset:lv}
+@G #menu .lvg .lv{counter-increment:lv}
+@G #menu .lvg .lv.lock{font-size:0}
+@G #menu .lvg .lv.lock::after{content:counter(lv);font:600 var(--t1)/1 var(--label);position:static;width:auto;height:auto;border:0;background:none;display:inline}
+@G #menu .lvi{color:var(--faded);font:500 var(--t1)/1.4 var(--body)}
+@G #menu .codebox .code{color:var(--paper);font:700 var(--t4)/1 var(--label);letter-spacing:.06em}
+@G #menu #mStart:focus-visible,@G #menu #mResume:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+@G #cxhud span,@G #u2info *,@G .cxi{border-radius:0}
+@G :is(#menu,#picker) .mscroll,@G #menu .mscroll{background-image:none}
+@G :is(#menu,#ctl,#game) button#jxe{background:var(--front);background-image:none;color:var(--paper);border:0;border-radius:0;min-height:44px}
+@G kbd,@G button.kk,@G #felt #bv{border-radius:0}
+@G :is(#ctl,#bar,#betbar,#game) button:disabled{background:none;box-shadow:inset 0 0 0 1px var(--front);color:var(--faded);opacity:1}
+
+/* ---- wood and leather: the bars are bound in leather, whatever the game stands on is walnut ---- */
+@H #hubbar,@G #homebar{background:linear-gradient(rgba(28,14,8,.10),rgba(28,14,8,.34)),url(../real/u-hide.webp) 0 0/620px;border-bottom:3px solid #1d100a}
+@H #hubbar #toolsb:hover,@G #homebar .nav>:is(a.hm,button):hover{background:rgba(243,239,228,.16)}
+@G #homebar .nav>button.on{background:var(--paper)}
+@G :is(#hud,#boardbar,#pickbar,#ctl,#bar){background:linear-gradient(rgba(20,10,5,.12),rgba(20,10,5,.12)),url(../real/u-wall.webp) 50% 0/900px}
+@G :is(#ctl,#bar){box-shadow:inset 0 2px 0 rgba(255,214,160,.16),0 -2px 0 rgba(0,0,0,.35)}
+@G #ctl{width:100%;max-width:none;box-sizing:border-box;margin:0;padding:8px max(8px,calc(50% - 430px)) max(28px,env(safe-area-inset-bottom))}
+@G :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled),@G :is(#boardbar,#pickbar) button{background:linear-gradient(rgba(255,205,150,.13),rgba(255,205,150,.05)),url(../real/u-hide.webp) 40% 30%/480px;color:var(--paper);border:0;border-image:none;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)}
+@G :is(#bar button,#ctl button:not(.ch):not(.tbl)):not(.go):not(.pulse):not(.pri):not(.on):not(.fold):not(.bad):not(:disabled):hover,@G :is(#boardbar,#pickbar) button:hover{background:linear-gradient(rgba(255,205,150,.3),rgba(255,205,150,.2)),url(../real/u-hide.webp) 40% 30%/480px}
+@G :is(#ctl,#bar) :is(button,button.pri,button.go,button[class]):not(.ch):disabled{background:rgba(0,0,0,.2);color:#cdbfae;opacity:.75;box-shadow:inset 0 0 0 1px rgba(255,214,160,.2)}
+@G :is(#ctl,#bar) button>span:not(.psi){font-family:var(--body);filter:grayscale(1) brightness(1.7)}
+@G #hud .cell small{color:#d9cbb9}
+@G #pickbar{display:flex;gap:6px;margin:0;padding:0 8px 8px}
+@G #pickbar button{font:600 var(--t1)/1.1 var(--body);min-height:44px;padding:0 12px}
+@G #prog{background:#1d100a;margin:0;border-radius:0}
+@G #prog i{background:var(--board)}
+@G #prog b{border-radius:0}
+
+/* a finger needs 44px, and the level button says "Play level 1" */
+@G #menu .lvg{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+@G #menu .lvg .lv{width:auto;min-width:0}
+@G #menu #mStart #sl{margin-left:.28em}
+@G #menu :is(h2,.gh,.sect,.lab){color:var(--paper);opacity:1}
+@G #hud .cell b::first-letter{text-transform:uppercase}
+@G #homebar .nav>#pzb i{display:block;width:5px;height:16px;background:currentColor}
+@G #homebar .nav>#pzb{display:flex;align-items:center;justify-content:center;gap:5px}
+/* the credit and the time stamp take two lines on a phone: the docks leave them room */
+@media(max-width:640px){@G :is(#ctl,#bar){padding-bottom:36px}@G :is(#menu,#picker) .startbar{padding-bottom:38px}}
+@G :is(#pickbar,#boardbar) button,@G :is(#msgs,.pills,#pills,#uinfo) span{border-radius:0}
+@G #homebar .nav>#pzb{order:9}
+@G #bxs span{border-radius:0}
+@G #ctl .acts button.act:not(.ch):not(.tbl){box-shadow:inset 0 -5px 0 rgba(0,0,0,.28)}
+@G #ctl .acts button.act.ka:not(#_):not(#__){background:var(--pip);color:#fff}
+@G #ctl .acts button.act.kb:not(#_):not(#__){background:var(--board);color:var(--print)}
+@G #ctl .acts button.act.ka span:not(#_):not(#__),@G #ctl .acts button.act.kb span:not(#_):not(#__){color:inherit;filter:none;font:700 28px/1 var(--label)}
+@G #ctl .dpad{border-radius:0}
+/* drawers and lists: words, not little pictures; no colored side stripes, no stitching */
+@B #tdd #tools>button{font-size:0;justify-content:center;min-height:50px;height:auto;padding:6px 8px}
+@B #tdd #tools>button>:is(svg,span){display:none}
+@B #tdd #tools>button::after{margin:0;font-size:var(--t1)}
+@B :is(#advov .gr,#tourov .cd){border:0;border-radius:0;background:var(--well)}
+@B :is(#advov .gr,#tourov .cd) .i{width:66px;height:50px;flex:0 0 66px;font-size:0;background:var(--pic,none) 50% 50%/cover;display:block}
+@B #advov .gh{display:flex;align-items:center;gap:12px}
+@B #tourov .cd:hover{background:var(--front)}
+@B :is(#advov,#tourov) .bar{background:rgba(243,239,228,.18)}@B :is(#advov,#tourov) .bar i{background:var(--board)}
+@B :is(#advov,#tourov) h1{font:700 var(--t5)/1 var(--label);background:none;-webkit-text-fill-color:currentColor;color:var(--paper);filter:none}
+@B :is(#advov,#tourov) .sub{font:500 var(--t1)/1.5 var(--body);color:var(--faded)}
+@B #advov #advcode{background:var(--well);border:0;border-bottom:2px solid var(--faded);color:var(--paper);font-family:var(--label);border-radius:0}
+@H #impvp .vc{border:0;background:var(--well);box-shadow:none;outline:0;border-image:none}
+@H #impvp .vc::before,@H #impvp .vc::after{content:none}
+@H #impvp .vch>span:first-child{display:none}
+@H #impvp :is(.vh,.vf,.vq){border-image:none;border-color:transparent;box-shadow:none}
+@media(max-width:640px){@H #impvp .vf{padding-bottom:36px}}
+@B #tdd #tools>button::before{content:none}
+@media(max-width:640px){@B #tdd #tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* the first second: the name on the painted cupboard, and the bar that says how far it has got */
+@H #implod{background:var(--paint)}
+@H #implod::before,@H #implod::after,@H #implod :is(.spl-fx,.spl-logo){display:none;content:none}
+@H #implod .spl-t,@H #implod .spl-t *{animation:none;opacity:1;transform:none;filter:none;background:none;text-shadow:none;letter-spacing:0;color:var(--paper);-webkit-text-fill-color:currentColor;font:700 var(--t5)/1 var(--label);text-transform:none}
+@H #implod :is(.spl-s,.spl-s em,.spl-m,.spl-credit){animation:none;opacity:1;color:var(--faded);font:500 var(--t1)/1.5 var(--body);text-shadow:none;letter-spacing:0;font-style:normal;text-transform:none}
+@H #implod .spl-bar{animation:none;opacity:1;background:var(--well);height:8px;border:0;border-radius:0;box-shadow:none}
+@H #implod .spl-bar span{background:var(--board);border-radius:0;box-shadow:none}
+/* 44px for a finger, and every look shows itself before it is chosen */
+@G :is(#menu,#picker) .seg>button{min-height:44px;min-width:44px}
+@G #menu :is(.links a,.xlink){min-width:44px}
+@G #ctl .mid button{min-height:44px;min-width:54px}
+@G #menu .seg>:is([data-b3=tb],[data-v]):is([data-b3=tb],.seg:has([data-v=green]):has([data-v=rose])>*,.seg:has([data-v=ebony])>*){display:inline-flex;align-items:center;gap:8px}
+@G #menu .seg>[data-b3=tb]::before,@G #menu .seg:has([data-v=green]):has([data-v=rose])>button::before,@G #menu .seg:has([data-v=ebony])>button::before{content:"";display:block;position:static;margin:0;transform:none;flex:0 0 26px;height:26px;width:26px;height:26px;background:var(--sw,none) 50% 50%/var(--ss,60px);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+@G #menu .seg>[data-b3=tb][data-bv=auto]:not(#_)::before{display:none}
+@G [data-bv=walnut]{--sw:url(../real/u-wall.webp);--ss:260px}
+@G [data-bv=linen]{--sw:repeating-linear-gradient(0deg,rgba(70,55,35,.35) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(70,55,35,.3) 0 1px,transparent 1px 3px),linear-gradient(#ac9c7e,#ac9c7e);--ss:26px}
+@G [data-bv=slate]{--sw:url(../real/t-slate.webp)}
+@G [data-bv=leather]{--sw:url(../real/u-hide.webp);--ss:200px}
+@G [data-bv=concrete]{--sw:url(../real/t-concrete.webp)}
+@G [data-bv=felt]{--sw:linear-gradient(rgba(16,110,74,.72),rgba(16,110,74,.72)),url(../real/t-felt.webp)}
+@G .seg:has([data-v=green]):has([data-v=rose])>[data-v=wood]{--sw:repeating-conic-gradient(#6b4423 0 25%,#e8d3a6 0 50%);--ss:13px 13px}
+@G .seg:has([data-v=green]):has([data-v=rose])>[data-v=green]{--sw:repeating-conic-gradient(#769656 0 25%,#eeeed2 0 50%);--ss:13px 13px}
+@G .seg:has([data-v=green]):has([data-v=rose])>[data-v=blue]{--sw:repeating-conic-gradient(#8ca2ad 0 25%,#dee3e6 0 50%);--ss:13px 13px}
+@G .seg:has([data-v=green]):has([data-v=rose])>[data-v=gray]{--sw:repeating-conic-gradient(#6e6e6e 0 25%,#d9d9d9 0 50%);--ss:13px 13px}
+@G .seg:has([data-v=green]):has([data-v=rose])>[data-v=rose]{--sw:repeating-conic-gradient(#b5576a 0 25%,#f3d9dc 0 50%);--ss:13px 13px}
+@G .seg:has([data-v=green]):has([data-v=rose])>[data-v=night]{--sw:repeating-conic-gradient(#2f3b5c 0 25%,#a9b3c9 0 50%);--ss:13px 13px}
+@G .seg:has([data-v=green]):has([data-v=rose])>[data-v=chess]{--sw:repeating-conic-gradient(#a8754a 0 25%,#e8d3a6 0 50%);--ss:13px 13px}
+@G .seg:has([data-v=ebony])>[data-v=ebony]{--sw:linear-gradient(90deg,#d9a951 50%,#241a16 50%);--ss:26px}
+@G .seg:has([data-v=ebony])>[data-v=rose],@G .seg:has([data-v=ebony])>[data-v=rosewood]{--sw:linear-gradient(90deg,#d9a951 50%,#6d2a22 50%);--ss:26px}
+@G .seg:has([data-v=ebony])>[data-v=stone]{--sw:linear-gradient(90deg,#eeeae2 50%,#4a4e55 50%);--ss:26px}

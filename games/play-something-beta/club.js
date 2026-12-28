@@ -76,7 +76,7 @@
     }
 
     var css = D.createElement('style');
-    css.textContent = '#psc{margin:0 0 22px}#psc>button{width:100%;text-align:left;padding:13px 16px;border:0;border-left:6px solid #ffc83d;border-radius:0;background:#2b1d14;color:#fbeed2;font:600 15px/1.4 var(--sans,system-ui);cursor:pointer}' +
+    css.textContent = '#psc{margin:0 0 22px}#psc>button{width:100%;text-align:left;padding:13px 16px;border:0;border-radius:0;background:#2b1d14;color:#fbeed2;font:600 15px/1.4 var(--sans,system-ui);cursor:pointer}' +
       '#psc>button small{display:block;font-weight:500;opacity:.82}' +
       '#pscw{position:fixed;inset:0;z-index:2147483000;background:rgba(12,8,5,.86);overflow:auto;padding:22px 12px}#pscw[hidden]{display:none}' +
       '#pscw .bx{max-width:660px;margin:0 auto;background:#f6e9cc;color:#2b1d14;padding:20px 22px 26px;font:15px/1.5 var(--sans,system-ui);position:relative;text-align:left}' +

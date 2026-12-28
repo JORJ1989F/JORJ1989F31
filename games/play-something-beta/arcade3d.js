@@ -124,7 +124,7 @@ function start() {
   scene = st.scene; const s = st.sun.shadow; s.bias = -.0005; s.normalBias = 1.2; s.radius = 6;
   G.models = G.models || {}; G.make = G.make || (n => { throw new Error('no model ' + n); });
   font = getComputedStyle(document.body).fontFamily || font;
-  const old = A.g.draw;
+  const old = A.g.draw, menu = document.getElementById('menu');
   let moodKey = null;
   if (window.__ctxHold) window.__ctxHold(cv, st.r.getContext());
   cv.addEventListener('webglcontextrestored', () => { moodKey = null; lastKey = ''; });
@@ -133,7 +133,8 @@ function start() {
     if (bad > 2) return old.call(A.g, c);
     try {
       if (st.r.getContext().isContextLost() || !camera()) return;
-      const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now;
+      const now = performance.now(); if (frames > 2 && menu && menu.classList.contains('on') && now - last < 500) return; /* behind the menu, two pictures a second are plenty */
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
       const mk = G.moodKey ? G.moodKey() : 0;
       if (mk !== moodKey) { moodKey = mk; st.setMood(mood(G.mood(mk))); st.dirty = 2; }
       const m = c.getTransform(), s2 = m.a || 1;
@@ -782,7 +783,7 @@ const hopper = ver => ({
   frame(c, api) {
     const { put, stat, lamp, W, H } = api, th = LV.theme || 0, cam = Math.round(LV.cam * 4) / 4, N_ = ver, s = SKIES[th], p = PL;
     stat('sky', th + A3.viewKey(), g => {
-      g.add(ground((k, b) => { const gr = k.createLinearGradient(0, b.y0, 0, GYp); gr.addColorStop(0, s[0]); gr.addColorStop(1, s[1]); k.fillStyle = gr; k.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); if (th > 1) { const r = G3.rng(th); for (let i = 0; i < 140; i++) { k.fillStyle = 'rgba(230,235,255,' + (.2 + r() * .6) + ')'; k.fillRect(b.x0 + r() * (b.x1 - b.x0), r() * 120, 1, 1); } } }, { z: -150, rough: 1 }));
+      const sky = ground((k, b) => { const gr = k.createLinearGradient(0, b.y0, 0, GYp); gr.addColorStop(0, s[0]); gr.addColorStop(1, s[1]); k.fillStyle = gr; k.fillRect(b.x0, b.y0, b.x1 - b.x0, b.y1 - b.y0); if (th > 1) { const r = G3.rng(th); for (let i = 0; i < 140; i++) { k.fillStyle = 'rgba(230,235,255,' + (.2 + r() * .6) + ')'; k.fillRect(b.x0 + r() * (b.x1 - b.x0), r() * 120, 1, 1); } } }, { z: -150, rough: 1 }); sky.traverse(o => { o.receiveShadow = false; }); g.add(sky); /* a painted sky takes no shadows */
     });
     const hills = stat('hills', th + A3.viewKey(), g => {
       const r = G3.rng(21 + th), far = [], near = [];
