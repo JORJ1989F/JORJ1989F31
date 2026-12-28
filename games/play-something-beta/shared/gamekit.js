@@ -207,7 +207,9 @@
   const steer = (who, x, y, D1 = .32) => { if (!STICK) return; press(who, STICK[0], x < -D1); press(who, STICK[1], x > D1); press(who, STICK[2], y < -D1 - .04); press(who, STICK[3], y > D1 + .04); };
 
   /* ---------- stop and go ---------- */
-  let open = false; const kids = new Set(), stopped = []; let slept = [];
+  let open = false; const stopped = [], kids = { // held loosely: a game that is closed must be free to go
+    s: new Set(), add(k) { this.s.add(window.WeakRef ? new WeakRef(k) : { deref: () => k }); }, delete(k) { for (const r of this.s) if (r.deref() === k) this.s.delete(r); },
+    *[Symbol.iterator]() { for (const r of this.s) { const k = r.deref(); if (k) yield k; else this.s.delete(r); } } }; let slept = [];
   function freeze(on) {
     if (on === frozen) return; frozen = on; root.classList.toggle('gk-frozen', on);
     if (on) { frozeAt = now0(); letGo(); for (const n of nets) { n.woke = false; if (n.ctx.state === 'running') { slept.push(n); n.ctx.suspend().catch(() => { }); } } stopped.length = 0; const seen = new Set(); eachEl(e => seen.add(e)); document.querySelectorAll('video,audio').forEach(e => seen.add(e)); for (const e of seen) if (!e.paused && !e.ended) { stopped.push(e); e.pause(); } }

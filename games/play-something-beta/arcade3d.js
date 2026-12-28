@@ -23,8 +23,9 @@ const geo = A3.geo = {
 };
 
 /* ---------- materials: vertex coloured, lit by the kit ---------- */
-const MC = {};
-const mat = A3.mat = kind => MC[kind] || (MC[kind] =
+const MC = {}, shared = new Set();
+const mat = A3.mat = kind => { const m = MC[kind] || (MC[kind] = matNew(kind)); shared.add(m); return m; };
+const matNew = kind => (
   kind === 'm' ? G3.plain('#ffffff', { vcol: true, rough: .78 }) :
   kind === 'g' ? G3.plain('#ffffff', { vcol: true, rough: .22, coat: .8 }) :
   kind === 'x' ? G3.plain('#ffffff', { vcol: true, rough: .26, metal: .85 }) :
@@ -64,7 +65,7 @@ const put = (name, x, y, z = 0, s = 1, rz = 0) => {
 /* static scenery: rebuilt only when its key changes */
 const stat = (slot, key, build) => {
   let s = statics[slot]; if (s && s.key === key) return s.g;
-  if (s) { scene.remove(s.g); s.g.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.material.map) { o.material.map.dispose(); o.material.dispose(); } } }); }
+  if (s) { scene.remove(s.g); s.g.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.dispose) o.dispose(); if (!shared.has(o.material)) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } } }); }
   const g = new THREE.Group(); build(g); scene.add(g); statics[slot] = { key, g }; return g;
 };
 const lamp = (x, y, z, c, power, radius) => { let l = lamps[lampN]; if (!l) l = lamps[lampN] = st.lamp(0, 0, 0, '#ffffff', 0, 1, .2, false); lampN++; l.on = true; l.p.set(x - W / 2, H / 2 - y, z); l.c.set(c); l.k = power; l.r = radius; return l; };
@@ -73,7 +74,9 @@ const W2 = (x, y, z = 0) => [x - W / 2, H / 2 - y, z];
 const ground = A3.ground = (fn, o = {}) => {
   const f = A3.view, w = f.x1 - f.x0, h = f.y1 - f.y0, k = Math.min(3.5, 2048 / Math.max(w, h));
   const m = A3.surface(w, h, (g, cw, ch) => { g.scale(cw / w, ch / h); g.translate(-(f.x0 + W / 2), -(H / 2 - f.y1)); fn(g, { x0: f.x0 + W / 2, x1: f.x1 + W / 2, y0: H / 2 - f.y1, y1: H / 2 - f.y0, W, H }); }, { ...o, tw: Math.round(w * k), th: Math.round(h * k) });
-  m.position.set((f.x0 + f.x1) / 2, (f.y0 + f.y1) / 2, o.z || 0); return m;
+  /* a far backdrop looks smaller, so it is made larger by as much: it always fills the view */
+  const z = o.z || 0, D = Math.max(W, H) * 2.3, ey = (G.tilt || 0) * D, q = z < -5 ? (D - z) / D * 1.02 : 1;
+  m.scale.multiplyScalar(q); m.position.set((f.x0 + f.x1) / 2 * q, ey + ((f.y0 + f.y1) / 2 - ey) * q, z); return m;
 };
 /* a box given by its corner in game coordinates */
 A3.slab = (x, y, w, h, z0, z1, colour, kind, r = 1.5) => { const m = model([[geo.box(w, h, z1 - z0, 0, 0, 0, r), colour, kind]]); m.position.set(x + w / 2 - W / 2, H / 2 - y - h / 2, (z0 + z1) / 2); return m; };
@@ -110,9 +113,9 @@ A3.tx = (c, s, x, y, sz, col, al, wt) => { c.font = (wt || 700) + ' ' + sz + 'px
 A3.plate = (c, x, y, w, h) => { c.fillStyle = 'rgba(14,10,8,.78)'; c.fillRect(x, y, w, h); c.strokeStyle = 'rgba(236,200,130,.55)'; c.lineWidth = 1; c.strokeRect(x + .5, y + .5, w - 1, h - 1); };
 
 function start() {
-  const id = window.__r3d, A = window.A; G = A3.games[id]; if (!G) return;
+  const id = window.__r3d, A = window.A, t = table(); G = A3.games[id]; if (!G || !t) return;
   try {
-    cv = document.createElement('canvas'); cv.id = 'cv3d'; const t = table();
+    cv = document.createElement('canvas'); cv.id = 'cv3d';
     st = new G3.Stage({ canvas: cv, fov: 30, near: 40, far: 6000, shadowSpan: 300, shadowFar: 1500, store: 'psbeta-3d', level: LV_[PSB.level()] || 'mid' });
   } catch (e) { console.warn('3D not available, keeping the flat picture', e); window.__r3d = 0; return; }
   cv.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;display:block'; t.insertBefore(cv, t.firstChild);
@@ -123,10 +126,13 @@ function start() {
   font = getComputedStyle(document.body).fontFamily || font;
   const old = A.g.draw;
   let moodKey = null;
+  if (window.__ctxHold) window.__ctxHold(cv, st.r.getContext());
+  cv.addEventListener('webglcontextrestored', () => { moodKey = null; lastKey = ''; });
+  A3.stage = st;
   A.g.draw = function (c) {
     if (bad > 2) return old.call(A.g, c);
     try {
-      if (!camera()) return;
+      if (st.r.getContext().isContextLost() || !camera()) return;
       const now = performance.now(), dt = Math.min(.05, (now - last) / 1000); last = now;
       const mk = G.moodKey ? G.moodKey() : 0;
       if (mk !== moodKey) { moodKey = mk; st.setMood(mood(G.mood(mk))); st.dirty = 2; }

@@ -122,8 +122,9 @@
 
   // ---------- the loop ----------
   let was = [], rep = 0, dir = '', viewT = 0, viewDone = false, px = innerWidth / 2, py = innerHeight / 2, hit = null, last = 0, hello = false, seen = false, prevState = '', asleep = new Set(), viewTap = false;
+  const pads = () => { try { return [...read0()].some(Boolean); } catch (e) { return true; } }, again = () => pads() ? requestAnimationFrame(step) : setTimeout(() => requestAnimationFrame(step), 250);
   const step = t => {
-    requestAnimationFrame(step); const dt = Math.min(50, t - last); last = t; if (fpOff()) { letGo(); letGoC(); was = Array(20).fill(true); return; }
+    again(); const dt = Math.min(50, t - last); last = t; if (fpOff()) { letGo(); letGoC(); was = Array(20).fill(true); return; }
     let g = null; for (const p of read0()) if (p && p.connected && (!g || p.buttons.some(b => b.pressed))) g = p; if (!g || document.hidden) return; if (!ready()) return;
     if (!seen) { seen = true; still(); setTimeout(still, 600); }
     const b = g.buttons.map(x => x.pressed || x.value > .5), hitb = i => b[i] && !was[i], ax = i => Math.abs(g.axes[i] || 0) > .22 ? g.axes[i] : 0; const m = mode(); if (b.some(Boolean) || ax(0) || ax(1) || ax(2) || ax(3)) used = t;
