@@ -1,5 +1,9 @@
 # JORJ1989F31: PlaySomething! Beta
 
+## December 30, 2026: one copy of each game
+
+PlaySomething! Beta was removed from this repo so there is one copy of it. Its newest build, the one that was here, is now in [JORJ1989F10](https://github.com/JORJ1989F/JORJ1989F10) (`games/play-something-beta/`), together with the 17 pictures only the F10 copy had. The library opens it from there, and new work on it goes there too.
+
 The working copy of **PlaySomething! Beta**, version 0.9: a cupboard of 263 card, casino, puzzle, board and arcade games, with 15 arcade games rebuilt in 3D. New work on the Beta happens here.
 
 **Play:** https://jorj1989f.github.io/JORJ1989F31/games/play-something-beta/
